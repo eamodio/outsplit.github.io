@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Outsplit</title>
+    <meta
+      name="description"
+      content="Privacy Policy for Outsplit across Android, Web Companion (app.outsplit.amod.io), and future iOS, including Android Health Connect and Google API Limited Use disclosures."
+    />
+    <link rel="canonical" href="https://outsplit.amod.io/privacy/" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('outsplit-theme') === 'light') {
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      if (location.hostname === 'outsplit.amod.io') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-28GL6Y2JGH';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-28GL6Y2JGH');
+      }
+    </script>
+    <script defer src="../app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        <a class="brand" href="../" aria-label="Outsplit home">
+          <img src="../assets/icon.png" alt="" width="28" height="28" />
+          <span class="wordmark">OUTSPLIT</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../#coach">Coach</a>
+          <a href="../#true-pace">True Pace</a>
+          <a href="../#modes">Modes</a>
+          <a href="../privacy/" aria-current="page">Privacy</a>
+          <a href="../support/">Support</a>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Switch to light theme"
+          title="Switch to light theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="shell doc-main">
+      <header class="doc-header">
+        <h1>Privacy Policy</h1>
+        <p class="doc-updated">
+          Effective Date: December 29, 2026 · Android, Web Companion &amp; future iOS
+        </p>
+      </header>
+
+      <nav class="doc-toc" aria-label="On this page">
+        <ul>
+          <li><a href="#local-first">Local-First &amp; Zero Server Collection</a></li>
+          <li><a href="#data-summary">Data Summary</a></li>
+          <li><a href="#device-sensors">1. Location, Sensors &amp; Local Files</a></li>
+          <li><a href="#health-connect">2. Android Health Connect</a></li>
+          <li><a href="#google-health">3. Google Health / Fitbit Sign-In</a></li>
+          <li><a href="#web-companion">4. Web Companion</a></li>
+          <li><a href="#network-services">5. Optional Third-Party Lookups</a></li>
+          <li><a href="#retention-deletion">Data Retention &amp; Deletion</a></li>
+          <li><a href="#children">Children's Privacy</a></li>
+          <li><a href="#contact">Changes &amp; Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="doc-body">
+        <section id="local-first">
+          <h2>Core Principle: Local-First &amp; Zero Server Collection</h2>
+          <p>
+            Outsplit (developed by Eric Amodio) is a local-first fitness and ghost-racing app
+            covering the Outsplit mobile app on Android (and future iOS) as well as the Outsplit
+            Web Companion at <code>app.outsplit.amod.io</code>. Outsplit is built so your training
+            data stays under your control:
+          </p>
+          <ul>
+            <li><strong>No Outsplit backend servers</strong> receive or store your workouts, routes, or personal details.</li>
+            <li><strong>No user accounts</strong> or sign-up walls are required to use Outsplit.</li>
+            <li><strong>No analytics or telemetry trackers</strong> inside the app, <strong>no crash-reporting trackers</strong>, and <strong>no advertising SDKs</strong>.</li>
+          </ul>
+          <p>
+            On mobile, all workouts, routes, split histories, body metrics, sensor pairings, and
+            preferences are stored exclusively in app-private storage on your device, and any
+            optional Google sign-in tokens are kept in your device's encrypted credential storage.
+            On the Web Companion, workouts and settings are stored locally in your browser.
+          </p>
+        </section>
+
+        <section id="data-summary">
+          <h2>Data Summary</h2>
+          <p>
+            The table below summarizes what Outsplit can access on mobile and web, why it is used,
+            and whether anything leaves your device.
+          </p>
+          <div class="doc-table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th scope="col">Data / Feature</th>
+                  <th scope="col">When Accessed</th>
+                  <th scope="col">On-Device Purpose</th>
+                  <th scope="col">Off-Device Transfer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Location &amp; Barometer</strong></td>
+                  <td>Optional (only while actively recording an outdoor Ride, Run, or Hike)</td>
+                  <td>
+                    Track live speed, pace, distance, elevation grade, and ghost gap, including
+                    screen-off Pocket Mode with a visible active-recording notification. Never
+                    tracks you in the background when you are not recording.
+                  </td>
+                  <td>
+                    Never uploaded to Outsplit. Only rounded start coordinates (~0.01°, ~1.1 km)
+                    or route bounds are sent when using optional weather, stop-classification,
+                    landmark-naming, or map-tile lookups.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Bluetooth Fitness Sensors</strong></td>
+                  <td>Optional (when you pair a sensor)</td>
+                  <td>
+                    Connect directly on-device to heart-rate straps, FTMS indoor bike trainers,
+                    treadmills, rowers, Concept2 PM5 ergometers, cycling power/cadence meters, and
+                    running footpods.
+                  </td>
+                  <td>None. Live sensor telemetry never leaves your device.</td>
+                </tr>
+                <tr>
+                  <td><strong>Android Health Connect</strong></td>
+                  <td>Optional, user-initiated (Android)</td>
+                  <td>
+                    Import past workouts, routes, heart rate, power, steps, weight, resting heart
+                    rate, and HRV for ghost racing, physics calibration, and recovery coaching;
+                    save recorded Outsplit workouts back to Health Connect.
+                  </td>
+                  <td>None. Processed strictly on-device under Health Connect Limited Use.</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Health / Fitbit</strong></td>
+                  <td>Optional, user-initiated read-only sign-in</td>
+                  <td>
+                    Import activities, GPS routes, heart rate, resting heart rate, HRV, and body
+                    weight directly from Google onto your device or browser.
+                  </td>
+                  <td>
+                    Direct device-to-Google requests only. Tokens stay on your device/browser and
+                    are never sent to Outsplit or third parties.
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Local Workout Files</strong></td>
+                  <td>Optional, user-initiated (<code>.gpx</code>, <code>.tcx</code>, <code>.fit</code>)</td>
+                  <td>
+                    Import routes and workouts from device storage or share sheets, and export
+                    recorded sessions as <code>.gpx</code> files.
+                  </td>
+                  <td>None. Parsing and export run 100% locally.</td>
+                </tr>
+                <tr>
+                  <td><strong>Notifications &amp; Audio</strong></td>
+                  <td>Optional / active recording</td>
+                  <td>
+                    Deliver optional Best Windows weather alerts, display the active-recording
+                    notification, duck music or podcasts during spoken cues, and keep timing
+                    reliable while active.
+                  </td>
+                  <td>None. Handled strictly on-device.</td>
+                </tr>
+                <tr>
+                  <td><strong>Optional Weather, Map &amp; Route Lookups</strong></td>
+                  <td>Optional / route features</td>
+                  <td>
+                    Fetch historical/forecast weather for True Pace and Best Windows, classify
+                    traffic signals for Smart Stops, name routes by nearby landmarks, and display
+                    map tiles.
+                  </td>
+                  <td>
+                    Only date/time, coarse or route coordinates, or map tile coordinates; no name,
+                    email, or health metrics.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="device-sensors">
+          <h2>1. Location, Sensors &amp; Local Files</h2>
+          <ul>
+            <li>
+              <strong>Outdoor GPS &amp; Barometer:</strong> On mobile, location and barometric
+              elevation are accessed only while you are actively recording an outdoor Ride, Run, or
+              Hike (including screen-off Pocket Mode via an explicit, user-visible recording
+              notification). Outsplit does not request or collect background location when you are
+              not recording.
+            </li>
+            <li>
+              <strong>Bluetooth Fitness Hardware:</strong> On mobile, Bluetooth is used solely to
+              connect directly on-device to your paired heart-rate straps, FTMS indoor trainers,
+              treadmills, rowers, Concept2 PM5 ergometers, cycling power/speed/cadence sensors, and
+              running footpods. Bluetooth scanning is never used to infer your location, and sensor
+              data never leaves your device.
+            </li>
+            <li>
+              <strong>Local File Import &amp; Export:</strong> You can import <code>.gpx</code>,
+              <code>.tcx</code>, and <code>.fit</code> workout files from your device or share
+              sheet, and export sessions as <code>.gpx</code>. All file parsing and export run
+              100% locally.
+            </li>
+          </ul>
+        </section>
+
+        <section id="health-connect">
+          <h2>2. Android Health Connect (Optional, User-Initiated)</h2>
+          <p>
+            On Android, if you choose to connect Android Health Connect, Outsplit requests only the
+            read and write permissions needed for the features you enable:
+          </p>
+          <ul>
+            <li>
+              <strong>Read:</strong> Exercise sessions, distance, power, heart rate, GPS exercise
+              routes, elevation gained, steps, body weight, resting heart rate, heart rate
+              variability (HRV), and historical health data (only when you choose to import
+              workouts older than 30 days).
+            </li>
+            <li>
+              <strong>Write:</strong> Exercise sessions, distance, power, heart rate, GPS exercise
+              routes, elevation gained, and steps when you choose to save a recorded Outsplit
+              workout back to Health Connect.
+            </li>
+          </ul>
+          <p>
+            Imported workouts power local split comparison and ghost racing; body weight calibrates
+            on-device cycling and running physics; resting heart rate and HRV inform local recovery
+            and readiness coaching.
+          </p>
+          <div class="doc-callout">
+            <h3>Android Health Connect Limited Use Disclosure</h3>
+            <p>
+              Outsplit's use of information received from Android Health Connect adheres strictly to
+              the Health Connect Permissions policy, including the Limited Use requirements. Data
+              is used solely on-device for user-facing workout tracking, split comparison, and
+              coaching features. It is never transmitted to external servers, sold, shared with
+              third parties or data brokers, used for advertising or marketing, or used to train
+              AI/ML models.
+            </p>
+          </div>
+        </section>
+
+        <section id="google-health">
+          <h2>3. Google Health / Fitbit Sign-In (Optional, Read-Only)</h2>
+          <p>
+            If you choose to connect your Google Health / Fitbit account via Google sign-in,
+            Outsplit requests read-only access to your activity and fitness sessions, workout GPS
+            routes, and health measurements (heart rate, resting heart rate, HRV, and body weight)
+            so you can import them directly onto your device or browser for local analysis and
+            ghost pacing. OAuth tokens are stored locally (in encrypted device storage on mobile,
+            or locally in your browser on the Web Companion) and are never sent to any Outsplit
+            server. You can disconnect and revoke access at any time in Settings or in your Google
+            Account security settings.
+          </p>
+          <div class="doc-callout">
+            <h3>Google API Services User Data Policy — Limited Use Disclosure</h3>
+            <p>
+              Outsplit's use and transfer of information received from Google APIs to any other app will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
+            </p>
+          </div>
+        </section>
+
+        <section id="web-companion">
+          <h2>4. Web Companion (<code>app.outsplit.amod.io</code>)</h2>
+          <p>
+            The Outsplit Web Companion runs directly in your web browser with the same local-first
+            architecture. Because Outsplit has no backend or cloud account, <strong>data is not
+            synced or shared between the mobile app and the Web Companion</strong>—each stores
+            workouts locally on its own device or browser. You can move workouts between them using
+            <code>.gpx</code>, <code>.tcx</code>, or <code>.fit</code> files, or pull your history
+            from Google Fit / Google Health on each.
+          </p>
+          <ul>
+            <li>
+              <strong>Local Browser Storage:</strong> Imported workouts, routes, splits, and
+              preferences are stored locally in your browser using IndexedDB and localStorage—not
+              on an Outsplit server.
+            </li>
+            <li>
+              <strong>Direct Browser Sync:</strong> If you use optional Google sign-in in the Web
+              Companion, workout and health data syncs directly between Google and your browser.
+            </li>
+            <li>
+              <strong>Instant Local Erasure:</strong> Clearing site data for
+              <code>app.outsplit.amod.io</code> in your browser settings permanently deletes all
+              locally stored workouts, preferences, and session data.
+            </li>
+          </ul>
+        </section>
+
+        <section id="network-services">
+          <h2>5. Optional Third-Party Lookups</h2>
+          <p>
+            When you use optional weather, stop-classification, route-naming, or map-viewing
+            features, Outsplit makes direct, strictly functional HTTPS requests from your device or
+            browser to:
+          </p>
+          <ul>
+            <li>
+              <strong>Open-Meteo</strong> (<code>api.open-meteo.com</code>,
+              <code>archive-api.open-meteo.com</code>): receives the workout date/time and coarse
+              start coordinates rounded to <code>0.01°</code> (~1.1 km) to fetch historical or
+              forecast wind, temperature, humidity, and air pressure for True Pace physics and
+              Best Windows.
+            </li>
+            <li>
+              <strong>OpenStreetMap Overpass &amp; Photon / Nominatim</strong>
+              (<code>overpass-api.de</code>, <code>overpass.kumi.systems</code>,
+              <code>photon.komoot.io</code>, <code>nominatim.openstreetmap.org</code>): receives
+              route bounds or stop/start coordinates to classify traffic signals for Smart Stops
+              and optionally name routes by nearby roads, parks, or cities.
+            </li>
+            <li>
+              <strong>Carto &amp; ArcGIS Map Tiles</strong> (<code>basemaps.cartocdn.com</code>,
+              <code>server.arcgisonline.com</code>): receives standard map tile coordinates when
+              displaying route maps.
+            </li>
+          </ul>
+          <p>
+            None of these lookups include your name, email address, heart rate, HRV, body weight,
+            workout performance, or device identifiers. As with any standard HTTPS request, those
+            providers may observe your IP address in transit under their own privacy policies.
+          </p>
+        </section>
+
+        <section id="retention-deletion">
+          <h2>Data Retention, User Control &amp; Deletion</h2>
+          <p>
+            Because all Outsplit data lives locally on your device or in your browser, you control
+            retention and deletion at all times:
+          </p>
+          <ul>
+            <li>
+              <strong>In-App Deletion:</strong> Delete individual workouts, routes, or clear all
+              data directly inside Outsplit.
+            </li>
+            <li>
+              <strong>Revoke Integrations:</strong> Disconnect Google Health / Fitbit inside
+              Outsplit Settings (or your Google Account) and revoke Android Health Connect
+              permissions in Android Settings at any time.
+            </li>
+            <li>
+              <strong>Complete Erasure:</strong> Clear Outsplit's app storage or uninstall the app
+              on mobile—or clear browser site data for <code>app.outsplit.amod.io</code> on web—to
+              permanently delete all locally stored workouts, settings, and credentials.
+            </li>
+          </ul>
+        </section>
+
+        <section id="children">
+          <h2>Children's Privacy</h2>
+          <p>
+            Outsplit is not directed to children under 13 and does not knowingly collect personal
+            information from children. If you believe a child has stored information through any
+            optional integration, please contact us and we will help you remove it from the device.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>Changes &amp; Contact</h2>
+          <p>
+            We may update this Privacy Policy as Outsplit adds platforms (such as iOS) or updates
+            features and compliance disclosures. Any changes will be posted on this page with an
+            updated effective date.
+          </p>
+          <p>
+            Questions about this Privacy Policy, Health Connect, Google sign-in, or data safety in
+            Outsplit? Contact the developer:
+          </p>
+          <ul>
+            <li><strong>Developer:</strong> Eric Amodio (<a href="https://amod.io/">https://amod.io/</a>)</li>
+            <li><strong>Email:</strong> <a href="mailto:outsplit@amod.io">outsplit@amod.io</a></li>
+            <li><strong>Android App ID:</strong> <code>io.amod.doppel</code></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="creator-pill" href="https://amod.io/">
+          <img class="creator-pill__icon" src="../assets/icon.png" alt="" width="24" height="24" />
+          <span class="wordmark">OUTSPLIT</span>
+          <span class="creator-pill__sep" aria-hidden="true"></span>
+          <span class="creator-pill__by">Built by <strong>Eric Amodio</strong></span>
+          <span class="creator-pill__cta">amod.io <span class="creator-pill__arrow" aria-hidden="true">&rarr;</span></span>
+        </a>
+        <nav class="footer-links" aria-label="Legal and support">
+          <a href="../privacy/" aria-current="page">Privacy</a>
+          <a href="../terms/">Terms</a>
+          <a href="../support/">Support</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

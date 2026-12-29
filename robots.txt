@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://outsplit.amod.io/sitemap.xml

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support &amp; FAQ — Outsplit</title>
+    <meta
+      name="description"
+      content="Support, troubleshooting, and FAQ for Outsplit (io.amod.doppel): sports, Bluetooth sensors, Health Connect, Google Health OAuth, GPX/TCX/FIT import, True Pace, and Smart Stops."
+    />
+    <link rel="canonical" href="https://outsplit.amod.io/support/" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('outsplit-theme') === 'light') {
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      if (location.hostname === 'outsplit.amod.io') {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-28GL6Y2JGH';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-28GL6Y2JGH');
+      }
+    </script>
+    <script defer src="../app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        <a class="brand" href="../" aria-label="Outsplit home">
+          <img src="../assets/icon.png" alt="" width="28" height="28" />
+          <span class="wordmark">OUTSPLIT</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../#coach">Coach</a>
+          <a href="../#true-pace">True Pace</a>
+          <a href="../#modes">Modes</a>
+          <a href="../privacy/">Privacy</a>
+          <a href="../support/" aria-current="page">Support</a>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Switch to light theme"
+          title="Switch to light theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="shell doc-main">
+      <header class="doc-header">
+        <h1>Support &amp; FAQ</h1>
+        <p class="doc-updated">
+          Android, Web Companion &amp; future iOS · App ID: <code>io.amod.doppel</code>
+        </p>
+      </header>
+
+      <div class="doc-body">
+        <div class="doc-callout">
+          <h2>Direct Support</h2>
+          <p>
+            Need help, found a bug, have a feature request, or have a privacy question? Reach out
+            directly to Eric Amodio at <a href="mailto:outsplit@amod.io">outsplit@amod.io</a>.
+          </p>
+          <p>
+            When reporting a bug, it helps to include your Android device model, the sport mode or
+            sensor involved, and whether the issue happened during live recording or import. See also
+            our <a href="../privacy/">Privacy Policy</a> and
+            <a href="../terms/">Terms of Use</a>.
+          </p>
+        </div>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>How do I get Outsplit on Android, iOS, or Web?</summary>
+              <p>
+                You can try Outsplit immediately in your browser via the
+                <a href="https://app.outsplit.amod.io/">Web Companion</a>, or sign up for the
+                <a href="https://forms.gle/fzGRm5iuUiDh3dDw9" target="_blank" rel="noopener noreferrer">Android beta &amp; iOS waitlist</a>
+                for a Google Play closed-beta invite or early TestFlight access.
+              </p>
+              <p>
+                Because Outsplit has no backend or cloud account, workouts are stored locally on
+                each device or browser and do not sync automatically between the mobile app and the
+                Web Companion. You can move workouts via <code>.gpx</code>, <code>.tcx</code>, or
+                <code>.fit</code> files, or import from Google Fit / Google Health on each.
+              </p>
+            </details>
+
+            <details>
+              <summary>What sports and Bluetooth sensors does Outsplit support?</summary>
+              <p>
+                Outsplit supports six sport modes: <strong>Ride</strong> (outdoor cycling),
+                <strong>Spin</strong> (indoor cycling), <strong>Run</strong> (outdoor running),
+                <strong>Tread</strong> (indoor treadmill), <strong>Row</strong> (indoor rowing
+                ergometer), and <strong>Hike</strong>.
+              </p>
+              <p>
+                You can pair Bluetooth Low Energy (BLE) heart-rate straps, FTMS indoor trainers,
+                treadmills, and rowers, Concept2 PM5 ergometers, cycling power and speed/cadence
+                sensors, and running footpods. Running indoors without a footpod or smart
+                treadmill? Use the built-in <strong>Manual Belt</strong> control to track treadmill
+                speed, incline, and splits with zero sensors required.
+              </p>
+            </details>
+
+            <details>
+              <summary>How do I connect Android Health Connect and import workouts older than 30 days?</summary>
+              <p>
+                Open <strong>Settings &rarr; Integrations &rarr; Health Connect</strong> inside
+                Outsplit and grant the read/write permissions you want (Exercise sessions, Distance,
+                Power, Heart Rate, Exercise Routes, Elevation Gained, Steps, Weight, Resting HR, and
+                HRV).
+              </p>
+              <p>
+                To import sessions recorded more than 30 days ago, also allow the
+                <strong>Health Data History</strong> permission when prompted (or enable it under
+                Android Settings &rarr; Health Connect &rarr; App permissions &rarr; Outsplit). Once
+                enabled, Outsplit can pull your full local history into your route and split
+                library.
+              </p>
+            </details>
+
+            <details>
+              <summary>How do I connect or disconnect Google Health / Fitbit OAuth?</summary>
+              <p>
+                Go to <strong>Settings &rarr; Integrations &rarr; Google Health / Fitbit</strong>
+                and sign in with Google to grant read-only access to your activities, routes, and
+                health metrics (HR, resting HR, HRV, weight). Your OAuth tokens are stored locally
+                in encrypted device storage on mobile (or locally in your browser on the Web
+                Companion).
+              </p>
+              <p>
+                To disconnect at any time, tap <strong>Disconnect</strong> in Outsplit Settings.
+                This revokes the local connection and deletes the stored OAuth tokens from your
+                device. You can also manage connected apps in your Google Account security settings.
+              </p>
+            </details>
+
+            <details>
+              <summary>How do I import .gpx, .tcx, or .fit files and export .gpx?</summary>
+              <p>
+                You can import <code>.gpx</code>, <code>.tcx</code>, and <code>.fit</code> files
+                directly from the Outsplit import screen using your device's file picker, or from
+                any other app by choosing Android Share / "Open with Outsplit". All parsing happens
+                locally on your device.
+              </p>
+              <p>
+                To back up or share a recorded session, open the workout detail view and select
+                <strong>Export GPX</strong> to save a standard <code>.gpx</code> file to your
+                device.
+              </p>
+            </details>
+
+            <details>
+              <summary>How do True Pace, Smart Stops (Off / Traffic / All), and Best Splits work?</summary>
+              <p>
+                <strong>True Pace</strong> normalizes raw speed and pace for terrain grade, wind,
+                temperature, humidity, and air pressure (using your local body/bike metrics and
+                coarse weather data from Open-Meteo), letting you compare efforts fairly across
+                different days and conditions.
+              </p>
+              <p>
+                <strong>Smart Stops</strong> automatically adjusts ghost comparisons for stopped time
+                with three modes: <strong>Off</strong> (strict elapsed time including all stops),
+                <strong>Traffic</strong> (excludes time stopped at OpenStreetMap-classified traffic
+                signals and intersections), and <strong>All</strong> (pure moving time excluding all
+                pauses).
+              </p>
+              <p>
+                <strong>Best Splits</strong> computes a composite ghost from your fastest verified
+                segment efforts across prior runs or rides on the same route, giving you a
+                realistic best-sector target to race against live.
+              </p>
+            </details>
+
+            <details>
+              <summary>How do I delete my data or reset Outsplit?</summary>
+              <p>
+                Because Outsplit stores everything locally on your device with no cloud account,
+                you can delete individual workouts or routes right inside the app, disconnect
+                Google Health in Settings to wipe local OAuth tokens, or clear Outsplit's storage in
+                Android Settings (or uninstall the app) to permanently erase all local workout files
+                and preferences. Export any <code>.gpx</code> backups you want to keep before wiping.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="creator-pill" href="https://amod.io/">
+          <img class="creator-pill__icon" src="../assets/icon.png" alt="" width="24" height="24" />
+          <span class="wordmark">OUTSPLIT</span>
+          <span class="creator-pill__sep" aria-hidden="true"></span>
+          <span class="creator-pill__by">Built by <strong>Eric Amodio</strong></span>
+          <span class="creator-pill__cta">amod.io <span class="creator-pill__arrow" aria-hidden="true">&rarr;</span></span>
+        </a>
+        <nav class="footer-links" aria-label="Legal and support">
+          <a href="../privacy/">Privacy</a>
+          <a href="../terms/">Terms</a>
+          <a href="../support/" aria-current="page">Support</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
