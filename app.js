@@ -21,13 +21,15 @@
       const isLight = next === 'light';
       const aria = isLight ? 'Switch to dark theme' : 'Switch to light theme';
       btn.setAttribute('aria-pressed', String(isLight));
-      btn.setAttribute('aria-label', aria);
-      if (btn.classList.contains('theme-toggle') || btn.classList.contains('cockpit-ctrl--theme')) {
-        btn.setAttribute('title', aria);
-      }
       const label = btn.querySelector('[data-theme-label]');
       if (label && btn.classList.contains('inline-action')) {
         label.textContent = isLight ? 'Switch back to dark mode' : 'Preview light mode';
+        btn.removeAttribute('aria-label');
+      } else {
+        btn.setAttribute('aria-label', aria);
+      }
+      if (btn.classList.contains('theme-toggle') || btn.classList.contains('cockpit-ctrl--theme')) {
+        btn.setAttribute('title', aria);
       }
     }
   }
@@ -74,6 +76,8 @@
     ]
   };
 
+  const RIDE_LOOP_MS = 2650;
+
   const SCENARIOS = {
     ride: {
       label: 'Ride',
@@ -89,71 +93,94 @@
       axisStart: 'Start',
       axisEnd: '+0.8 mi',
       progressPct: 83,
-      raw: {
-        state: 'behind',
-        heroValue: '21.4',
-        heroUnit: 'mph',
-        remValue: '3.0',
-        remUnit: 'mi',
-        pill: '▲ PUSH',
-        targetValue: '22.4',
-        chaseReadout: '-151ft',
-        chaseScale: '±328ft',
-        chaseYouPct: 73,
-        effortPct: 32,
-        delta: '↓ +4.8s',
-        finish: '48:14',
-        dist: '14.2',
-        distUnit: 'mi',
-        elapsed: '39:48',
-        third: { icon: 'heart', value: '162', unit: 'bpm', tone: 'hr' },
-        youX: 52,
-        ghostX: 66,
-        context: 'Smart Stops: Off · 11 mph headwind & 2 lights unadjusted'
-      },
-      true: {
-        state: 'ahead',
-        heroValue: '23.1',
-        heroUnit: 'mph',
-        remValue: '3.0',
-        remUnit: 'mi',
-        pill: '✓ LEADING',
-        targetValue: '22.4',
-        chaseReadout: '+210ft',
-        chaseScale: '±328ft',
-        chaseYouPct: 18,
-        effortPct: 60,
-        delta: '↑ -6.2s',
-        finish: '44:38',
-        dist: '14.2',
-        distUnit: 'mi',
-        elapsed: '36:48',
-        third: { icon: 'heart', value: '162', unit: 'bpm', tone: 'hr' },
-        youX: 62,
-        ghostX: 48,
-        context: 'Smart Stops: Traffic · 11 mph headwind normalized'
-      }
+      frames: [
+        {
+          state: 'behind',
+          heroValue: '21.4',
+          heroUnit: 'mph',
+          remValue: '3.0',
+          remUnit: 'mi',
+          pill: '▲ PUSH',
+          targetValue: '22.4',
+          chaseReadout: '-126ft',
+          chaseScale: '±328ft',
+          chaseYouPct: 67,
+          effortPct: 24,
+          delta: '4.0s behind',
+          finish: '44:44',
+          dist: '14.2',
+          distUnit: 'mi',
+          elapsed: '36:52',
+          third: { icon: 'heart', value: '160', unit: 'bpm', tone: 'hr' },
+          youX: 50,
+          ghostX: 64,
+          context: 'Smart Stops: Traffic · 11 mph headwind on ghost'
+        },
+        {
+          state: 'behind',
+          heroValue: '22.2',
+          heroUnit: 'mph',
+          remValue: '2.9',
+          remUnit: 'mi',
+          pill: '▲ CLOSING',
+          targetValue: '22.4',
+          chaseReadout: '-39ft',
+          chaseScale: '±328ft',
+          chaseYouPct: 56,
+          effortPct: 46,
+          delta: '1.2s behind',
+          finish: '44:41',
+          dist: '14.3',
+          distUnit: 'mi',
+          elapsed: '37:08',
+          third: { icon: 'heart', value: '163', unit: 'bpm', tone: 'hr' },
+          youX: 57,
+          ghostX: 63,
+          context: 'Smart Stops: Traffic · Closing the gap over the crest'
+        },
+        {
+          state: 'ahead',
+          heroValue: '23.1',
+          heroUnit: 'mph',
+          remValue: '2.8',
+          remUnit: 'mi',
+          pill: '✓ LEADING',
+          targetValue: '22.4',
+          chaseReadout: '+68ft',
+          chaseScale: '±328ft',
+          chaseYouPct: 40,
+          effortPct: 72,
+          delta: '2.0s ahead',
+          finish: '44:38',
+          dist: '14.4',
+          distUnit: 'mi',
+          elapsed: '37:24',
+          third: { icon: 'heart', value: '165', unit: 'bpm', tone: 'hr' },
+          youX: 68,
+          ghostX: 58,
+          context: 'Smart Stops: Traffic · 11 mph headwind on ghost'
+        }
+      ]
     },
     spin: {
       label: 'Spin',
       eyebrow: 'POWER',
       target: '45m Climb Block · 28:10',
-      paceLabels: { raw: 'Match PR', true: 'Smart PR +2%' },
       horizonType: 'wave',
       progressPct: 63,
-      raw: {
+      data: {
         state: 'ahead',
         heroValue: '272',
         heroUnit: 'W',
         remValue: '6.15',
         remUnit: 'mi',
-        pill: '✓ ON PACE',
+        pill: '✓ LEADING',
         targetValue: '268 W',
         chaseReadout: '+79ft',
         chaseScale: '±328ft',
-        chaseYouPct: 38,
-        effortPct: 54,
-        delta: '↑ -2.6s',
+        chaseYouPct: 39,
+        effortPct: 58,
+        delta: '2.6s ahead',
         finish: '44:57',
         stats: [
           { icon: 'gauge', value: '20.8', unit: 'mph', tone: 'neutral' },
@@ -163,31 +190,7 @@
         waveCurve: 'M 0 56 C 54 50, 120 42, 180 39 C 206 38, 222 38, 234 38',
         waveEndY: 38,
         targetY: 58,
-        context: 'BLE FTMS trainer · Exact indoor telemetry (no wind or traffic stops)'
-      },
-      true: {
-        state: 'ahead',
-        heroValue: '284',
-        heroUnit: 'W',
-        remValue: '6.15',
-        remUnit: 'mi',
-        pill: '✓ LEADING',
-        targetValue: '278 W',
-        chaseReadout: '+132ft',
-        chaseScale: '±328ft',
-        chaseYouPct: 30,
-        effortPct: 58,
-        delta: '↑ -4.2s',
-        finish: '44:06',
-        stats: [
-          { icon: 'gauge', value: '21.4', unit: 'mph', tone: 'neutral' },
-          { icon: 'pulse', value: '92', unit: 'rpm', tone: 'neutral' },
-          { icon: 'heart', value: '158', unit: 'bpm', tone: 'ahead' }
-        ],
-        waveCurve: 'M 0 54 C 58 44, 124 34, 184 30 C 208 29, 222 29, 234 29',
-        waveEndY: 29,
-        targetY: 58,
-        context: 'BLE FTMS trainer · Smart PR +2% pacing · Best Splits ghost'
+        context: 'BLE FTMS trainer · Exact indoor power & cadence'
       }
     },
     run: {
@@ -203,29 +206,7 @@
       axisStart: 'Start',
       axisEnd: '+0.6 mi',
       progressPct: 74,
-      raw: {
-        state: 'behind',
-        heroValue: '6:56',
-        heroUnit: '/mi',
-        remValue: '1.6',
-        remUnit: 'mi',
-        pill: '▲ PUSH',
-        targetValue: '6:51',
-        chaseReadout: '-93ft',
-        chaseScale: '±328ft',
-        chaseYouPct: 64,
-        effortPct: 34,
-        delta: '↓ +7.3s',
-        finish: '42:58',
-        dist: '4.6',
-        distUnit: 'mi',
-        elapsed: '31:52',
-        third: { icon: 'heart', value: '167', unit: 'bpm', tone: 'hr' },
-        youX: 54,
-        ghostX: 68,
-        context: 'Raw GPS pace · +3.2% climb & 9 mph headwind'
-      },
-      true: {
+      data: {
         state: 'ahead',
         heroValue: '6:48',
         heroUnit: '/mi',
@@ -235,9 +216,9 @@
         targetValue: '6:55',
         chaseReadout: '+110ft',
         chaseScale: '±328ft',
-        chaseYouPct: 33,
-        effortPct: 61,
-        delta: '↑ -8.5s',
+        chaseYouPct: 35,
+        effortPct: 62,
+        delta: '8.5s ahead',
         finish: '42:12',
         dist: '4.6',
         distUnit: 'mi',
@@ -245,7 +226,7 @@
         third: { icon: 'heart', value: '166', unit: 'bpm', tone: 'hr' },
         youX: 66,
         ghostX: 50,
-        context: 'Minetti grade + Pugh/Davies wind normalized'
+        context: 'Grade & 9 mph headwind adjusted on ghost'
       }
     },
     tread: {
@@ -254,31 +235,7 @@
       target: 'Tempo Progression · 18:40',
       horizonType: 'wave',
       progressPct: 62,
-      raw: {
-        state: 'behind',
-        heroValue: '7:05',
-        heroUnit: '',
-        remValue: '1.6',
-        remUnit: 'mi',
-        pill: '▲ PUSH',
-        targetValue: '6:58',
-        chaseReadout: '-113ft',
-        chaseScale: '±328ft',
-        chaseYouPct: 67,
-        effortPct: 30,
-        delta: '↓ +9.1s',
-        finish: '30:09',
-        stats: [
-          { icon: 'incline', value: '2.0', unit: '%', tone: 'hr' },
-          { icon: 'heart', value: '159', unit: 'bpm', tone: 'ahead' },
-          { icon: 'gauge', value: '7:05', unit: '/mi', tone: 'neutral' }
-        ],
-        waveCurve: 'M 0 58 C 60 62, 130 68, 190 70 C 210 71, 224 71, 234 71',
-        waveEndY: 71,
-        targetY: 50,
-        context: 'Manual Belt · 2.0% incline unadjusted vs 0% PR'
-      },
-      true: {
+      data: {
         state: 'ahead',
         heroValue: '6:53',
         heroUnit: '',
@@ -288,9 +245,9 @@
         targetValue: '6:58',
         chaseReadout: '+43ft',
         chaseScale: '±328ft',
-        chaseYouPct: 43,
-        effortPct: 55,
-        delta: '↑ -3.4s',
+        chaseYouPct: 44,
+        effortPct: 57,
+        delta: '3.4s ahead',
         finish: '29:56',
         stats: [
           { icon: 'incline', value: '2.0', unit: '%', tone: 'hr' },
@@ -300,17 +257,16 @@
         waveCurve: 'M 0 52 C 62 44, 128 36, 186 30 C 208 28, 222 27, 234 26',
         waveEndY: 26,
         targetY: 58,
-        context: 'Incline energy cost normalized · Zero sensors required'
+        context: '2.0% incline adjusted on ghost · Zero sensors required'
       }
     },
     row: {
       label: 'Row',
       eyebrow: 'PACE /500M',
       target: '5000m Benchmark · 3,150m',
-      paceLabels: { raw: 'Match PR', true: 'Smart PR +2%' },
       horizonType: 'wave',
       progressPct: 63,
-      raw: {
+      data: {
         state: 'ahead',
         heroValue: '1:52.1',
         heroUnit: '',
@@ -321,8 +277,8 @@
         chaseReadout: '+8m',
         chaseScale: '±100m',
         chaseYouPct: 46,
-        effortPct: 53,
-        delta: '↑ -1.8s',
+        effortPct: 54,
+        delta: '1.8s ahead',
         finish: '18:41',
         stats: [
           { icon: 'bolt', value: '248', unit: 'W', tone: 'power' },
@@ -332,31 +288,7 @@
         waveCurve: 'M 0 52 C 62 46, 128 42, 188 40 C 210 39, 224 39, 234 39',
         waveEndY: 39,
         targetY: 56,
-        context: 'Concept2 PM5 · Direct erg telemetry (no wind or traffic stops)'
-      },
-      true: {
-        state: 'behind',
-        heroValue: '1:51.4',
-        heroUnit: '',
-        remValue: '1,850',
-        remUnit: 'm',
-        pill: '▲ PUSH',
-        targetValue: '1:50.8',
-        chaseReadout: '-11m',
-        chaseScale: '±100m',
-        chaseYouPct: 56,
-        effortPct: 38,
-        delta: '↓ +2.4s',
-        finish: '18:34',
-        stats: [
-          { icon: 'bolt', value: '253', unit: 'W', tone: 'power' },
-          { icon: 'pulse', value: '28', unit: 'spm', tone: 'neutral' },
-          { icon: 'heart', value: '164', unit: 'bpm', tone: 'ahead' }
-        ],
-        waveCurve: 'M 0 54 C 60 59, 126 64, 186 66 C 208 67, 222 67, 234 67',
-        waveEndY: 67,
-        targetY: 46,
-        context: 'Concept2 PM5 · Smart PR +2% pacing · Direct erg telemetry'
+        context: 'Concept2 PM5 · Direct erg data'
       }
     },
     hike: {
@@ -372,29 +304,7 @@
       axisStart: 'Start',
       axisEnd: '+0.5 mi',
       progressPct: 64,
-      raw: {
-        state: 'behind',
-        heroValue: '14:20',
-        heroUnit: '/mi',
-        remValue: '1.6',
-        remUnit: 'mi',
-        pill: '▲ PUSH',
-        targetValue: '13:45',
-        chaseReadout: '-113ft',
-        chaseScale: '±328ft',
-        chaseYouPct: 67,
-        effortPct: 28,
-        delta: '↓ +18.4s',
-        finish: '1:02:44',
-        dist: '2.8',
-        distUnit: 'mi',
-        elapsed: '40:08',
-        third: { icon: 'heart', value: '141', unit: 'bpm', tone: 'hr' },
-        youX: 54,
-        ghostX: 72,
-        context: 'Raw trail pace · +8.4% steep switchback section'
-      },
-      true: {
+      data: {
         state: 'ahead',
         heroValue: '11:08',
         heroUnit: '/mi',
@@ -404,9 +314,9 @@
         targetValue: '11:32',
         chaseReadout: '+100ft',
         chaseScale: '±328ft',
-        chaseYouPct: 35,
+        chaseYouPct: 37,
         effortPct: 63,
-        delta: '↑ -12.6s',
+        delta: '12.6s ahead',
         finish: '58:52',
         dist: '2.8',
         distUnit: 'mi',
@@ -414,20 +324,24 @@
         third: { icon: 'heart', value: '141', unit: 'bpm', tone: 'hr' },
         youX: 66,
         ghostX: 48,
-        context: 'Tobler grade pacing · Smart Stops: All'
+        context: 'Steep grade adjusted on ghost · Smart Stops: All'
       }
     }
   };
 
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeMode = 'ride';
-  let activePace = 'true';
+  let rideFrameIndex = reducedMotionQuery.matches ? 2 : 0;
+  let loopPaused = reducedMotionQuery.matches;
+  let loopTimer = null;
   const lastGroupMode = { cycling: 'ride', running: 'run' };
 
   const tabs = Array.from(cockpitWrap.querySelectorAll('[data-mode]'));
   const sportGroups = Array.from(cockpitWrap.querySelectorAll('[data-sport-group]'));
-  const paceBtns = Array.from(cockpitWrap.querySelectorAll('[data-pace-mode]'));
   const panelEl = document.getElementById('cockpit-panel');
   const targetEl = document.getElementById('cockpit-target');
+  const loopStatusBtn = document.getElementById('cockpit-loop-status');
+  const loopLabelEl = document.getElementById('cockpit-loop-label');
   const chaseReadoutEl = document.getElementById('chase-readout');
   const chaseScaleEl = document.getElementById('chase-scale');
   const chaseBridgeEl = document.getElementById('chase-bridge');
@@ -453,6 +367,7 @@
   const statsRowCells = Array.from(cockpitWrap.querySelectorAll('#stats-row-bot .stats-sub-cell'));
   const contextEl = document.getElementById('cockpit-context');
   const liveEl = document.getElementById('cockpit-live');
+  const pauseBtn = document.getElementById('btn-cockpit-pause');
 
   const STAT_ICONS = {
     route: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="4" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><path d="M5.8 4h3.7a2 2 0 0 1 0 4H6.5a2 2 0 0 0 0 4h3.7"></path></svg>',
@@ -463,6 +378,14 @@
     gauge: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 11.4a6 6 0 1 1 10.8 0"></path><path d="M8 9.2l2.6-2.8"></path></svg>',
     incline: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11.5l4-4 2.5 2 4.5-5"></path><path d="M10.2 4.5h3.3v3.3"></path></svg>'
   };
+
+  function getActiveFrame() {
+    const mode = SCENARIOS[activeMode];
+    if (mode.frames) {
+      return mode.frames[rideFrameIndex % mode.frames.length];
+    }
+    return mode.data;
+  }
 
   function renderRouteSegments(modeKey) {
     if (!routeSegmentsEl) return;
@@ -547,25 +470,75 @@
     }
   }
 
+  function syncPauseUI() {
+    const hasLoop = Boolean(SCENARIOS[activeMode].frames);
+    if (pauseBtn) {
+      const pauseIcon = pauseBtn.querySelector('.icon-pause');
+      const playIcon = pauseBtn.querySelector('.icon-play');
+      pauseBtn.setAttribute('aria-pressed', String(loopPaused));
+      pauseBtn.setAttribute('aria-label', loopPaused ? 'Resume workout preview' : 'Pause workout preview');
+      if (pauseIcon) pauseIcon.hidden = loopPaused;
+      if (playIcon) playIcon.hidden = !loopPaused;
+    }
+    if (loopStatusBtn && loopLabelEl) {
+      if (!hasLoop) {
+        loopStatusBtn.dataset.static = 'true';
+        loopStatusBtn.setAttribute('aria-pressed', 'false');
+        loopLabelEl.textContent = `${SCENARIOS[activeMode].label} preview`;
+      } else {
+        loopStatusBtn.dataset.static = 'false';
+        loopStatusBtn.setAttribute('aria-pressed', String(loopPaused));
+        loopLabelEl.textContent = loopPaused ? 'Paused' : 'Live race loop';
+      }
+    }
+  }
+
+  function stopLoop() {
+    if (loopTimer !== null) {
+      window.clearInterval(loopTimer);
+      loopTimer = null;
+    }
+  }
+
+  function startLoop() {
+    stopLoop();
+    if (loopPaused || !SCENARIOS[activeMode].frames) return;
+    loopTimer = window.setInterval(() => {
+      if (loopPaused || !SCENARIOS[activeMode].frames) {
+        stopLoop();
+        return;
+      }
+      rideFrameIndex = (rideFrameIndex + 1) % SCENARIOS[activeMode].frames.length;
+      render(false);
+    }, RIDE_LOOP_MS);
+  }
+
+  function togglePause() {
+    if (!SCENARIOS[activeMode].frames) {
+      loopPaused = !loopPaused;
+      syncPauseUI();
+      return;
+    }
+    loopPaused = !loopPaused;
+    syncPauseUI();
+    if (loopPaused) {
+      stopLoop();
+    } else {
+      startLoop();
+    }
+  }
+
   function render(announce) {
     const mode = SCENARIOS[activeMode];
-    const data = mode[activePace];
+    const data = getActiveFrame();
 
     cockpit.dataset.state = data.state;
 
     syncSportSwitcher();
+    syncPauseUI();
 
     if (panelEl) {
       panelEl.setAttribute('aria-labelledby', `tab-${activeMode}`);
-    }
-
-    const paceLabels = mode.paceLabels || { raw: 'Raw', true: 'True Pace' };
-    for (const btn of paceBtns) {
-      const pMode = btn.dataset.paceMode;
-      btn.setAttribute('aria-pressed', String(pMode === activePace));
-      if (paceLabels[pMode]) {
-        btn.textContent = paceLabels[pMode];
-      }
     }
 
     if (targetEl) targetEl.textContent = mode.target;
@@ -634,15 +607,32 @@
     if (contextEl) contextEl.textContent = data.context;
 
     if (announce && liveEl) {
-      const modeName = paceLabels[activePace] || (activePace === 'true' ? 'True Pace' : 'Raw');
-      liveEl.textContent = `${mode.label}, ${modeName}: ${data.heroValue} ${data.heroUnit}, ${data.delta}, ${data.pill}.`;
+      liveEl.textContent = `${mode.label}: ${data.heroValue} ${data.heroUnit}, ${data.delta}, ${data.pill}.`;
+    }
+  }
+
+  function selectMode(nextMode, announce) {
+    if (!SCENARIOS[nextMode]) return;
+    activeMode = nextMode;
+    render(announce);
+    for (const cell of document.querySelectorAll('[data-select-mode]')) {
+      const isMatch = cell.dataset.selectMode === nextMode;
+      cell.classList.toggle('is-active', isMatch);
+      const actionEl = cell.querySelector('[data-mode-action]');
+      if (actionEl) {
+        actionEl.textContent = isMatch ? 'Active in cockpit' : 'Load in cockpit \u2191';
+      }
+    }
+    if (SCENARIOS[activeMode].frames && !loopPaused) {
+      startLoop();
+    } else {
+      stopLoop();
     }
   }
 
   for (const tab of tabs) {
     tab.addEventListener('click', () => {
-      activeMode = tab.dataset.mode;
-      render(true);
+      selectMode(tab.dataset.mode, true);
     });
 
     tab.addEventListener('keydown', (event) => {
@@ -656,16 +646,8 @@
       if (nextIdx === -1) return;
       event.preventDefault();
       const target = visibleTabs[nextIdx];
-      activeMode = target.dataset.mode;
-      render(true);
+      selectMode(target.dataset.mode, true);
       target.focus();
-    });
-  }
-
-  for (const btn of paceBtns) {
-    btn.addEventListener('click', () => {
-      activePace = btn.dataset.paceMode;
-      render(true);
     });
   }
 
@@ -687,16 +669,13 @@
     });
   }
 
-  const pauseBtn = document.getElementById('btn-cockpit-pause');
   if (pauseBtn) {
-    const pauseIcon = pauseBtn.querySelector('.icon-pause');
-    const playIcon = pauseBtn.querySelector('.icon-play');
-    pauseBtn.addEventListener('click', () => {
-      const paused = pauseBtn.getAttribute('aria-pressed') !== 'true';
-      pauseBtn.setAttribute('aria-pressed', String(paused));
-      pauseBtn.setAttribute('aria-label', paused ? 'Resume workout preview' : 'Pause workout preview');
-      if (pauseIcon) pauseIcon.hidden = paused;
-      if (playIcon) playIcon.hidden = !paused;
+    pauseBtn.addEventListener('click', togglePause);
+  }
+  if (loopStatusBtn) {
+    loopStatusBtn.addEventListener('click', () => {
+      if (!SCENARIOS[activeMode].frames) return;
+      togglePause();
     });
   }
 
@@ -705,34 +684,186 @@
       const next = link.dataset.selectMode;
       if (!SCENARIOS[next]) return;
       event.preventDefault();
-      activeMode = next;
-      render(true);
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      selectMode(next, true);
+      const reduced = reducedMotionQuery.matches;
       cockpitWrap.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
       const activeTab = tabs.find((t) => t.dataset.mode === next);
       if (activeTab) activeTab.focus({ preventScroll: true });
     });
   }
 
-  const PERSONA_QUOTES = {
-    supportive: '“Six seconds ahead of your PR into a headwind — smooth rhythm, hold this effort over the crest.”',
-    direct: '“Minus six seconds. Headwind normalized. Hold 268 watts to the turn.”',
-    intense: '“Six seconds up! Don’t give it back on the false flat — lock in and bury this split!”',
-    savage: '“Your past self is fading in the rearview. Six seconds up into a headwind — keep stepping on the gas.”'
+  const tpCard = document.getElementById('tp-card');
+  const tpResultEl = document.getElementById('tp-result');
+  const tpBtns = Array.from(document.querySelectorAll('[data-tp-mode]'));
+  const tpStepBtns = Array.from(document.querySelectorAll('button[data-tp-step]'));
+
+  const TP_STATES = {
+    clock: { view: 'clock', mode: 'clock', step: 'clock', result: '40s behind', badge: 'cmp-result-badge--behind' },
+    stops: { view: 'stops', mode: 'true', step: 'stops', result: '5s ahead', badge: 'cmp-result-badge--ahead' },
+    wind: { view: 'true', mode: 'true', step: 'wind', result: '17s ahead', badge: 'cmp-result-badge--ahead' },
+    true: { view: 'true', mode: 'true', step: 'wind', result: '17s ahead', badge: 'cmp-result-badge--ahead' }
   };
 
-  const personaBtns = Array.from(document.querySelectorAll('[data-persona]'));
-  const personaQuoteEl = document.getElementById('persona-quote');
-  for (const btn of personaBtns) {
+  function setTruePaceView(key) {
+    const next = TP_STATES[key] || TP_STATES.true;
+    if (tpCard) tpCard.dataset.tpView = next.view;
+    for (const btn of tpBtns) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.tpMode === next.mode));
+    }
+    for (const stepBtn of tpStepBtns) {
+      stepBtn.setAttribute('aria-pressed', String(stepBtn.dataset.tpStep === next.step));
+    }
+    if (tpResultEl) {
+      tpResultEl.textContent = next.result;
+      tpResultEl.className = `cmp-result-badge ${next.badge}`;
+    }
+  }
+
+  for (const btn of tpBtns) {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.persona;
-      if (!PERSONA_QUOTES[key]) return;
-      for (const other of personaBtns) {
-        other.setAttribute('aria-pressed', String(other === btn));
-      }
-      if (personaQuoteEl) personaQuoteEl.textContent = PERSONA_QUOTES[key];
+      setTruePaceView(btn.dataset.tpMode);
     });
   }
 
+  for (const stepBtn of tpStepBtns) {
+    stepBtn.addEventListener('click', () => {
+      setTruePaceView(stepBtn.dataset.tpStep);
+    });
+  }
+
+  const PERSONAS = {
+    supportive: { label: 'Supportive', rate: 1.0, pitch: 1.0 },
+    direct: { label: 'Direct', rate: 1.04, pitch: 1.0 },
+    intense: { label: 'Intense', rate: 1.08, pitch: 1.0 },
+    savage: { label: 'Savage', rate: 1.14, pitch: 0.96 }
+  };
+
+  const MOMENTS = {
+    overtaken: {
+      meta: 'Overtaken · 4s back',
+      tone: 'behind',
+      lines: {
+        supportive: 'Overtaken, stay smooth, 4 seconds back.',
+        direct: 'Overtaken, push, ghost is 4 seconds ahead.',
+        intense: 'Overtaken! Answer now! 4 seconds down!',
+        savage: 'Overtaken! Cooked by your own shadow! 4 seconds back!'
+      }
+    },
+    redline: {
+      meta: 'Heart rate redline · 184 bpm',
+      tone: 'amber',
+      lines: {
+        supportive: 'Heart rate high, hold steady and breathe.',
+        direct: 'Heart rate redlined, ease slightly.',
+        intense: 'Max HR! Manage the redline!',
+        savage: "Max HR! Ego wrote checks your lungs can't cash!"
+      }
+    },
+    final: {
+      meta: 'Final kick · 0.2 mi to go',
+      tone: 'ahead',
+      lines: {
+        supportive: 'Final stretch, almost home, finish strong!',
+        direct: 'Final stretch, push to the line.',
+        intense: 'Final kick! Empty the tank!',
+        savage: 'Final kick! Empty the tank or get dropped!'
+      }
+    }
+  };
+
+  let activePersona = 'savage';
+  let activeMoment = 'overtaken';
+  const personaBtns = Array.from(document.querySelectorAll('[data-persona]'));
+  const momentBtns = Array.from(document.querySelectorAll('[data-moment]'));
+  const voiceStageEl = document.getElementById('voice-stage');
+  const momentLabelEl = document.getElementById('persona-moment-label');
+  const personaQuoteEl = document.getElementById('persona-quote');
+  const personaSpeakBtn = document.getElementById('btn-persona-speak');
+  const hasSpeech = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+
+  if (personaSpeakBtn && !hasSpeech) {
+    personaSpeakBtn.hidden = true;
+  }
+
+  function stopSpeaking() {
+    if (hasSpeech) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+      }
+    }
+    if (personaSpeakBtn) personaSpeakBtn.dataset.speaking = 'false';
+    if (voiceStageEl) voiceStageEl.classList.remove('is-speaking');
+  }
+
+  function renderVoiceConsole() {
+    const p = PERSONAS[activePersona];
+    const m = MOMENTS[activeMoment];
+    if (!p || !m) return;
+    const text = m.lines[activePersona];
+    for (const btn of personaBtns) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.persona === activePersona));
+    }
+    for (const btn of momentBtns) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.moment === activeMoment));
+    }
+    if (voiceStageEl) voiceStageEl.dataset.tone = m.tone;
+    if (momentLabelEl) momentLabelEl.textContent = m.meta;
+    if (personaQuoteEl) personaQuoteEl.textContent = `“${text}”`;
+    if (personaSpeakBtn) {
+      personaSpeakBtn.setAttribute('aria-label', `Listen to ${p.label} voice cue`);
+    }
+  }
+
+  function speakActivePersona() {
+    if (!hasSpeech) return;
+    const p = PERSONAS[activePersona];
+    const m = MOMENTS[activeMoment];
+    if (!p || !m) return;
+    stopSpeaking();
+    const utterance = new SpeechSynthesisUtterance(m.lines[activePersona]);
+    utterance.rate = p.rate;
+    utterance.pitch = p.pitch;
+    utterance.onstart = () => {
+      if (personaSpeakBtn) personaSpeakBtn.dataset.speaking = 'true';
+      if (voiceStageEl) voiceStageEl.classList.add('is-speaking');
+    };
+    utterance.onend = () => {
+      if (personaSpeakBtn) personaSpeakBtn.dataset.speaking = 'false';
+      if (voiceStageEl) voiceStageEl.classList.remove('is-speaking');
+    };
+    utterance.onerror = () => {
+      if (personaSpeakBtn) personaSpeakBtn.dataset.speaking = 'false';
+      if (voiceStageEl) voiceStageEl.classList.remove('is-speaking');
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  for (const btn of personaBtns) {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.persona;
+      if (!PERSONAS[key]) return;
+      activePersona = key;
+      stopSpeaking();
+      renderVoiceConsole();
+    });
+  }
+
+  for (const btn of momentBtns) {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.moment;
+      if (!MOMENTS[key]) return;
+      activeMoment = key;
+      stopSpeaking();
+      renderVoiceConsole();
+    });
+  }
+
+  if (personaSpeakBtn && hasSpeech) {
+    personaSpeakBtn.addEventListener('click', speakActivePersona);
+  }
+
+  renderVoiceConsole();
   render(false);
+  startLoop();
 })();
