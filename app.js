@@ -27,7 +27,7 @@
       }
       const label = btn.querySelector('[data-theme-label]');
       if (label && btn.classList.contains('inline-action')) {
-        label.textContent = isLight ? 'Switch back to dark mode' : 'Test Daylight Sunlight mode';
+        label.textContent = isLight ? 'Switch back to dark mode' : 'Preview light mode';
       }
     }
   }
