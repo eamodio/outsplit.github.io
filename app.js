@@ -3,6 +3,12 @@
   const root = document.documentElement;
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
+  function track(eventName, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  }
+
   function getTheme() {
     return root.dataset.theme === 'light' ? 'light' : 'dark';
   }
@@ -81,6 +87,7 @@
   const SCENARIOS = {
     ride: {
       label: 'Ride',
+      eyebrow: 'SPEED',
       target: 'Harbor Loop PR · Mile 14.2',
       horizonType: 'terrain',
       terrainCurve: 'M 0 72 L 76 72 C 110 72, 130 48, 162 48 C 192 48, 210 72, 240 72',
@@ -114,7 +121,7 @@
           third: { icon: 'heart', value: '160', unit: 'bpm', tone: 'hr' },
           youX: 50,
           ghostX: 64,
-          context: 'Smart Stops: Traffic · 11 mph headwind on ghost'
+          context: 'Smart stops: Traffic · 11 mph headwind on ghost'
         },
         {
           state: 'behind',
@@ -136,7 +143,7 @@
           third: { icon: 'heart', value: '163', unit: 'bpm', tone: 'hr' },
           youX: 57,
           ghostX: 63,
-          context: 'Smart Stops: Traffic · Closing the gap over the crest'
+          context: 'Smart stops: Traffic · Closing the gap over the crest'
         },
         {
           state: 'ahead',
@@ -158,7 +165,7 @@
           third: { icon: 'heart', value: '165', unit: 'bpm', tone: 'hr' },
           youX: 68,
           ghostX: 58,
-          context: 'Smart Stops: Traffic · 11 mph headwind on ghost'
+          context: 'Smart stops: Traffic · 11 mph headwind on ghost'
         }
       ]
     },
@@ -190,11 +197,12 @@
         waveCurve: 'M 0 56 C 54 50, 120 42, 180 39 C 206 38, 222 38, 234 38',
         waveEndY: 38,
         targetY: 58,
-        context: 'BLE FTMS trainer · Exact indoor power & cadence'
+        context: 'Smart trainer · Live watts & cadence'
       }
     },
     run: {
       label: 'Run',
+      eyebrow: 'PACE',
       target: 'Riverfront 10K · Mile 4.6',
       horizonType: 'terrain',
       terrainCurve: 'M 0 76 C 46 76, 82 54, 132 58 C 174 62, 200 44, 240 46',
@@ -288,11 +296,12 @@
         waveCurve: 'M 0 52 C 62 46, 128 42, 188 40 C 210 39, 224 39, 234 39',
         waveEndY: 39,
         targetY: 56,
-        context: 'Concept2 PM5 · Direct erg data'
+        context: 'Concept2 PM5 · Live /500m splits & watts'
       }
     },
     hike: {
       label: 'Hike',
+      eyebrow: 'PACE',
       target: 'Ridge Loop · Mile 2.8',
       horizonType: 'terrain',
       terrainCurve: 'M 0 82 C 50 80, 96 64, 146 46 C 186 32, 214 36, 240 42',
@@ -324,7 +333,7 @@
         third: { icon: 'heart', value: '141', unit: 'bpm', tone: 'hr' },
         youX: 66,
         ghostX: 48,
-        context: 'Steep grade adjusted on ghost · Smart Stops: All'
+        context: 'Steep grade adjusted on ghost · Smart stops: All'
       }
     }
   };
@@ -481,6 +490,7 @@
       if (playIcon) playIcon.hidden = !loopPaused;
     }
     if (loopStatusBtn && loopLabelEl) {
+      loopStatusBtn.disabled = !hasLoop;
       if (!hasLoop) {
         loopStatusBtn.dataset.static = 'true';
         loopStatusBtn.setAttribute('aria-pressed', 'false');
@@ -615,13 +625,24 @@
     if (!SCENARIOS[nextMode]) return;
     activeMode = nextMode;
     render(announce);
+    for (const demoLink of document.querySelectorAll('[data-demo-link]')) {
+      demoLink.setAttribute('href', `https://app.outsplit.amod.io/?demo=${nextMode}`);
+    }
     for (const cell of document.querySelectorAll('[data-select-mode]')) {
       const isMatch = cell.dataset.selectMode === nextMode;
       cell.classList.toggle('is-active', isMatch);
+      if (isMatch) {
+        cell.setAttribute('aria-current', 'true');
+      } else {
+        cell.removeAttribute('aria-current');
+      }
       const actionEl = cell.querySelector('[data-mode-action]');
       if (actionEl) {
         actionEl.textContent = isMatch ? 'Active in cockpit' : 'Load in cockpit \u2191';
       }
+    }
+    if (announce) {
+      track('mode_select', { mode: nextMode });
     }
     if (SCENARIOS[activeMode].frames && !loopPaused) {
       startLoop();
@@ -657,6 +678,7 @@
       const on = audioBtn.getAttribute('aria-pressed') !== 'true';
       audioBtn.setAttribute('aria-pressed', String(on));
       audioBtn.setAttribute('aria-label', on ? 'Audio cues enabled' : 'Audio cues muted');
+      audioBtn.setAttribute('title', on ? 'Mute audio cues' : 'Enable audio cues');
     });
   }
 
@@ -666,6 +688,7 @@
       const on = coachBtn.getAttribute('aria-pressed') !== 'true';
       coachBtn.setAttribute('aria-pressed', String(on));
       coachBtn.setAttribute('aria-label', on ? 'Voice coach enabled' : 'Voice coach muted');
+      coachBtn.setAttribute('title', on ? 'Mute voice coach' : 'Enable voice coach');
     });
   }
 
@@ -694,17 +717,18 @@
 
   const tpCard = document.getElementById('tp-card');
   const tpResultEl = document.getElementById('tp-result');
+  const tpHeroDeltaEl = document.getElementById('tp-hero-delta');
   const tpBtns = Array.from(document.querySelectorAll('[data-tp-mode]'));
   const tpStepBtns = Array.from(document.querySelectorAll('button[data-tp-step]'));
 
   const TP_STATES = {
-    clock: { view: 'clock', mode: 'clock', step: 'clock', result: '40s behind', badge: 'cmp-result-badge--behind' },
-    stops: { view: 'stops', mode: 'true', step: 'stops', result: '5s ahead', badge: 'cmp-result-badge--ahead' },
-    wind: { view: 'true', mode: 'true', step: 'wind', result: '17s ahead', badge: 'cmp-result-badge--ahead' },
-    true: { view: 'true', mode: 'true', step: 'wind', result: '17s ahead', badge: 'cmp-result-badge--ahead' }
+    clock: { view: 'clock', mode: 'clock', step: 'clock', result: 'You: 40s behind', heroDelta: '40s behind', heroTone: 'behind', badge: 'cmp-result-badge--behind' },
+    stops: { view: 'stops', mode: 'true', step: 'stops', result: 'You: 5s ahead', heroDelta: '5s ahead', heroTone: 'ahead', badge: 'cmp-result-badge--ahead' },
+    wind: { view: 'true', mode: 'true', step: 'wind', result: 'You: 17s ahead', heroDelta: '17s ahead', heroTone: 'ahead', badge: 'cmp-result-badge--ahead' },
+    true: { view: 'true', mode: 'true', step: 'wind', result: 'You: 17s ahead', heroDelta: '17s ahead', heroTone: 'ahead', badge: 'cmp-result-badge--ahead' }
   };
 
-  function setTruePaceView(key) {
+  function setTruePaceView(key, trackEvent) {
     const next = TP_STATES[key] || TP_STATES.true;
     if (tpCard) tpCard.dataset.tpView = next.view;
     for (const btn of tpBtns) {
@@ -717,17 +741,24 @@
       tpResultEl.textContent = next.result;
       tpResultEl.className = `cmp-result-badge ${next.badge}`;
     }
+    if (tpHeroDeltaEl) {
+      tpHeroDeltaEl.textContent = next.heroDelta;
+      tpHeroDeltaEl.className = `tp-hero-delta tp-hero-delta--${next.heroTone}`;
+    }
+    if (trackEvent) {
+      track('true_pace_view', { view: key });
+    }
   }
 
   for (const btn of tpBtns) {
     btn.addEventListener('click', () => {
-      setTruePaceView(btn.dataset.tpMode);
+      setTruePaceView(btn.dataset.tpMode, true);
     });
   }
 
   for (const stepBtn of tpStepBtns) {
     stepBtn.addEventListener('click', () => {
-      setTruePaceView(stepBtn.dataset.tpStep);
+      setTruePaceView(stepBtn.dataset.tpStep, true);
     });
   }
 
@@ -766,23 +797,46 @@
         supportive: 'Final stretch, almost home, finish strong!',
         direct: 'Final stretch, push to the line.',
         intense: 'Final kick! Empty the tank!',
-        savage: 'Final kick! Empty the tank or get dropped!'
+        savage: 'Final kick! Your old self is already cooling down!'
       }
     }
   };
 
   let activePersona = 'savage';
   let activeMoment = 'overtaken';
+  let isSpeaking = false;
   const personaBtns = Array.from(document.querySelectorAll('[data-persona]'));
   const momentBtns = Array.from(document.querySelectorAll('[data-moment]'));
   const voiceStageEl = document.getElementById('voice-stage');
   const momentLabelEl = document.getElementById('persona-moment-label');
   const personaQuoteEl = document.getElementById('persona-quote');
   const personaSpeakBtn = document.getElementById('btn-persona-speak');
+  const personaSpeakLabelEl = personaSpeakBtn ? personaSpeakBtn.querySelector('span') : null;
   const hasSpeech = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
 
   if (personaSpeakBtn && !hasSpeech) {
     personaSpeakBtn.hidden = true;
+  }
+
+  function syncSpeakButton(speaking) {
+    isSpeaking = speaking;
+    const p = PERSONAS[activePersona];
+    if (personaSpeakBtn) {
+      personaSpeakBtn.dataset.speaking = String(speaking);
+      personaSpeakBtn.setAttribute('aria-pressed', String(speaking));
+      if (p) {
+        personaSpeakBtn.setAttribute(
+          'aria-label',
+          speaking ? `Stop ${p.label} voice cue` : `Listen to ${p.label} voice cue`
+        );
+      }
+    }
+    if (personaSpeakLabelEl) {
+      personaSpeakLabelEl.textContent = speaking ? 'Stop' : 'Listen';
+    }
+    if (voiceStageEl) {
+      voiceStageEl.classList.toggle('is-speaking', speaking);
+    }
   }
 
   function stopSpeaking() {
@@ -792,8 +846,7 @@
       } catch {
       }
     }
-    if (personaSpeakBtn) personaSpeakBtn.dataset.speaking = 'false';
-    if (voiceStageEl) voiceStageEl.classList.remove('is-speaking');
+    syncSpeakButton(false);
   }
 
   function renderVoiceConsole() {
@@ -810,32 +863,33 @@
     if (voiceStageEl) voiceStageEl.dataset.tone = m.tone;
     if (momentLabelEl) momentLabelEl.textContent = m.meta;
     if (personaQuoteEl) personaQuoteEl.textContent = `“${text}”`;
-    if (personaSpeakBtn) {
-      personaSpeakBtn.setAttribute('aria-label', `Listen to ${p.label} voice cue`);
-    }
+    syncSpeakButton(isSpeaking);
   }
 
   function speakActivePersona() {
     if (!hasSpeech) return;
+    if (isSpeaking) {
+      stopSpeaking();
+      return;
+    }
     const p = PERSONAS[activePersona];
     const m = MOMENTS[activeMoment];
     if (!p || !m) return;
     stopSpeaking();
+    track('voice_cue_play', { persona: activePersona, moment: activeMoment });
     const utterance = new SpeechSynthesisUtterance(m.lines[activePersona]);
     utterance.rate = p.rate;
     utterance.pitch = p.pitch;
     utterance.onstart = () => {
-      if (personaSpeakBtn) personaSpeakBtn.dataset.speaking = 'true';
-      if (voiceStageEl) voiceStageEl.classList.add('is-speaking');
+      syncSpeakButton(true);
     };
     utterance.onend = () => {
-      if (personaSpeakBtn) personaSpeakBtn.dataset.speaking = 'false';
-      if (voiceStageEl) voiceStageEl.classList.remove('is-speaking');
+      syncSpeakButton(false);
     };
     utterance.onerror = () => {
-      if (personaSpeakBtn) personaSpeakBtn.dataset.speaking = 'false';
-      if (voiceStageEl) voiceStageEl.classList.remove('is-speaking');
+      syncSpeakButton(false);
     };
+    syncSpeakButton(true);
     window.speechSynthesis.speak(utterance);
   }
 
@@ -863,7 +917,36 @@
     personaSpeakBtn.addEventListener('click', speakActivePersona);
   }
 
+  function handleReducedMotionChange(event) {
+    if (event.matches) {
+      loopPaused = true;
+      stopLoop();
+      if (activeMode === 'ride' && SCENARIOS.ride.frames) {
+        rideFrameIndex = 2;
+      }
+      render(false);
+    } else if (SCENARIOS[activeMode].frames && !loopPaused) {
+      startLoop();
+    }
+  }
+
+  if (typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+  }
+
   renderVoiceConsole();
   render(false);
   startLoop();
+
+  for (const link of document.querySelectorAll('[data-beta-link]')) {
+    link.addEventListener('click', () => {
+      track('beta_click', { location: link.closest('.hero') ? 'hero' : 'cta' });
+    });
+  }
+
+  for (const link of document.querySelectorAll('[data-demo-link]')) {
+    link.addEventListener('click', () => {
+      track('demo_click', { mode: activeMode, location: link.closest('.hero') ? 'hero' : 'cta' });
+    });
+  }
 })();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Outsplit — Race your past. Own your splits.</title>
-  <meta name="description" content="Live ghost-racing, physics-fair pacing, voice coaching, and sustainable training guidance across Ride, Spin, Run, Tread, Row, and Hike — local-first with no account required.">
+  <meta name="description" content="Race a fair ghost of your own best rides, runs, and rows — minus the red lights and headwind excuses. Voice coaching, six sports, stored on your device.">
   <link rel="canonical" href="https://outsplit.amod.io/">
   <meta name="theme-color" content="#080A0D">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
@@ -12,12 +12,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Outsplit">
   <meta property="og:title" content="Outsplit — Race your past. Own your splits.">
-  <meta property="og:description" content="Live ghost-racing, physics-fair pacing, voice coaching, and sustainable training guidance across Ride, Spin, Run, Tread, Row, and Hike — local-first with no account required.">
+  <meta property="og:description" content="Race a fair ghost of your own best rides, runs, and rows — minus the red lights and headwind excuses. Voice coaching, six sports, stored on your device.">
   <meta property="og:url" content="https://outsplit.amod.io/">
   <meta property="og:image" content="https://outsplit.amod.io/assets/icon.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Outsplit — Race your past. Own your splits.">
-  <meta name="twitter:description" content="Live ghost-racing, physics-fair pacing, voice coaching, and sustainable training guidance across Ride, Spin, Run, Tread, Row, and Hike — local-first with no account required.">
+  <meta name="twitter:description" content="Race a fair ghost of your own best rides, runs, and rows — minus the red lights and headwind excuses. Voice coaching, six sports, stored on your device.">
   <meta name="twitter:image" content="https://outsplit.amod.io/assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,8 +60,8 @@
         <span class="wordmark">OUTSPLIT</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
+        <a href="#true-pace" class="nav-true-pace"><svg class="nav-tp-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 7.3 5.5 A 8.8 8.8 0 1 0 16.7 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M 12 1.8 L 15.2 14.6 L 12 12.2 L 8.8 14.6 Z" fill="currentColor"></path></svg>True Pace</a>
         <a href="#coach">Coaching</a>
-        <a href="#true-pace">True Pace</a>
         <a href="#modes">Sports</a>
         <a href="./privacy/">Privacy</a>
         <a href="./support/">Support</a>
@@ -83,10 +83,10 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title" class="hero-title">Race your past.<br>Own your splits.</h1>
-          <p class="hero-lede">Stop finding out you missed a PR after you’re already in the shower. Race a fair ghost of your own best rides, runs, and rows — on screen and in your ear — so you close the gap live and keep getting faster without burning out.</p>
+          <p class="hero-lede">Stop finding out you missed a PR after you’re already in the shower. Race your own best rides, runs, and rows live — minus the headwind and red-light excuses — with cues on screen and in your ear.</p>
           <div class="hero-actions">
-            <a href="https://forms.gle/fzGRm5iuUiDh3dDw9" target="_blank" rel="noopener noreferrer" class="btn-primary" data-beta-link>Join the mobile beta <span aria-hidden="true">&rarr;</span></a>
-            <a href="https://app.outsplit.amod.io/?demo=ride" class="btn-secondary">Try the live demo <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://forms.gle/fzGRm5iuUiDh3dDw9" target="_blank" rel="noopener noreferrer" class="btn-primary" data-beta-link>Join the mobile beta <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
+            <a href="https://app.outsplit.amod.io/?demo=ride" class="btn-secondary" data-demo-link>Try the live demo <span aria-hidden="true">&rarr;</span></a>
           </div>
           <ul class="hero-proof" aria-label="Platform and privacy highlights">
             <li>
@@ -94,7 +94,7 @@
                 <rect x="4" y="1.8" width="8" height="12.4" rx="1.6"></rect>
                 <path d="M7.2 11.8h1.6"></path>
               </svg>
-              <span>Android &amp; iOS</span>
+              <span>Android beta &middot; iOS waitlist</span>
             </li>
             <li>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -109,7 +109,7 @@
                 <path d="M8 1.8l5 2v4c0 3.1-2.1 5.3-5 6.4-2.9-1.1-5-3.3-5-6.4v-4l5-2z"></path>
                 <path d="M5.8 8.1l1.5 1.5 3-3.1"></path>
               </svg>
-              <span>On-device, no account</span>
+              <span>Stored on your device</span>
             </li>
           </ul>
         </div>
@@ -213,7 +213,7 @@
                 </div>
 
                 <div class="race-stack">
-                  <span id="cockpit-eyebrow" class="hero-eyebrow" aria-hidden="true">&nbsp;</span>
+                  <span id="cockpit-eyebrow" class="hero-eyebrow">SPEED</span>
                   <div class="hero-metric">
                     <span id="cockpit-hero-val" class="hero-metric-val">23.1</span>
                     <span id="cockpit-hero-unit" class="hero-metric-unit">mph</span>
@@ -261,10 +261,6 @@
                     <div id="horizon-axis" class="horizon-axis">
                       <span id="horizon-start">Start</span>
                       <span id="horizon-end">+0.8 mi</span>
-                    </div>
-                    <div class="horizon-dots">
-                      <span class="horizon-dot horizon-dot--active"></span>
-                      <span class="horizon-dot"></span>
                     </div>
                   </div>
                 </div>
@@ -317,26 +313,26 @@
               </div>
 
               <div class="cockpit-controls" role="group" aria-label="Cockpit quick controls">
-                <button type="button" id="btn-cockpit-audio" class="cockpit-ctrl cockpit-ctrl--audio" aria-pressed="true" aria-label="Audio cues enabled" title="Toggle audio cues">
+                <button type="button" id="btn-cockpit-audio" class="cockpit-ctrl cockpit-ctrl--audio" aria-pressed="true" aria-label="Audio cues enabled" title="Mute audio cues">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                     <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                   </svg>
                 </button>
-                <button type="button" id="btn-cockpit-coach" class="cockpit-ctrl cockpit-ctrl--coach" aria-pressed="true" aria-label="Voice coach enabled" title="Toggle voice coach">
+                <button type="button" id="btn-cockpit-coach" class="cockpit-ctrl cockpit-ctrl--coach" aria-pressed="true" aria-label="Voice coach enabled" title="Mute voice coach">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 13a5 5 0 1 0 9.6 2H17a3 3 0 0 0 3-3V9h-8l-1.5 2H9.5"></path>
                     <circle cx="9" cy="14" r="1.5"></circle>
                   </svg>
                 </button>
                 <button type="button" class="cockpit-ctrl cockpit-ctrl--theme" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
-                  <svg class="cockpit-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                  </svg>
-                  <svg class="cockpit-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="4"></circle>
                     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                  </svg>
+                  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                   </svg>
                 </button>
                 <span class="cockpit-ctrl-divider" aria-hidden="true"></span>
@@ -356,199 +352,29 @@
 
           <p class="cockpit-caption">
             <span class="cockpit-caption-dot" aria-hidden="true"></span>
-            <span id="cockpit-context">Smart Stops: Traffic · 11 mph headwind on ghost</span>
+            <span id="cockpit-context">Smart stops: Traffic · 11 mph headwind on ghost</span>
           </p>
         </div>
       </div>
     </section>
 
-    <section id="coach" class="band band--surface" aria-labelledby="coach-heading">
+    <section id="true-pace" class="band band--surface" aria-labelledby="true-pace-heading">
       <div class="container">
-        <div class="section-intro section-intro--split">
-          <h2 id="coach-heading">Push when a PR is there.<br>Protect the work when it isn’t.</h2>
-          <p class="section-lead">At 175 bpm, tiny charts are useless. Outsplit pairs peripheral-vision pacing with a live voice coach and adaptive fatigue guardrails — guiding you to beat yourself without digging a hole.</p>
+        <div class="tp-brand-lockup">
+          <span class="tp-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M 7.3 5.5 A 8.8 8.8 0 1 0 16.7 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M 12 1.8 L 15.2 14.6 L 12 12.2 L 8.8 14.6 Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span class="tp-brand-name">True Pace</span>
+          <span class="tp-brand-sep" aria-hidden="true"></span>
+          <span class="tp-brand-tag">Same effort. Fair conditions.</span>
         </div>
 
-        <div class="yinyang-strip" aria-label="Visual and audio guidance">
-          <div class="yinyang-col">
-            <div class="yinyang-head">
-              <span class="yinyang-icon yinyang-icon--visual" aria-hidden="true">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4.5" y="2.2" width="11" height="15.6" rx="2.2"></rect>
-                  <path d="M8 6.5h4M8 10h2.5"></path>
-                </svg>
-              </span>
-              <h3>Half-second reads on bars, tread, or erg</h3>
-            </div>
-            <p>Oversized digits, peripheral gap rails, and instant emerald-to-crimson state shifts tell you where you stand without staring down — in dark gyms or direct noon sun.</p>
-            <button type="button" class="inline-action" data-theme-toggle aria-pressed="false">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="10" cy="10" r="3.4"></circle>
-                <path d="M10 2v1.8M10 16.2V18M4.34 4.34l1.27 1.27M14.39 14.39l1.27 1.27M2 10h1.8M16.2 10H18M4.34 15.66l1.27-1.27M14.39 5.61l1.27-1.27"></path>
-              </svg>
-              <span data-theme-label>Preview light mode</span>
-            </button>
-          </div>
-
-          <div class="yinyang-col">
-            <div class="yinyang-head">
-              <span class="yinyang-icon yinyang-icon--audio" aria-hidden="true">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="9 4.5 5 7.8 2 7.8 2 12.2 5 12.2 9 15.5 9 4.5"></polygon>
-                  <path d="M12.6 7.2a4 4 0 0 1 0 5.6"></path>
-                  <path d="M15.4 4.6a7.8 7.8 0 0 1 0 10.8"></path>
-                </svg>
-              </span>
-              <h3>Live voice callouts over your music</h3>
-            </div>
-            <p>Mounted up front or locked screen-off in Pocket Mode, Outsplit ducks cleanly over Spotify or podcasts when your ghost surges, your heart rate redlines, or it’s time to kick — with built-in media controls right in the cockpit so you can rewind a line or skip ahead (definitely not podcast ads) without switching apps.</p>
-          </div>
-        </div>
-
-        <div class="voice-band">
-          <div class="voice-controls-col">
-            <h3 class="voice-controls-title">Four voices — from steady calm to pure fuel.</h3>
-            <p class="voice-controls-copy">Pick the coaching edge that actually gets you moving — from steady training partner to a coach convinced you’re coasting:</p>
-
-            <div class="voice-control-group">
-              <span class="voice-control-label">Coach voice</span>
-              <div class="persona-strip" role="group" aria-label="Coach voice persona">
-                <button type="button" class="persona-tag" data-persona="supportive" aria-pressed="false">Supportive</button>
-                <button type="button" class="persona-tag" data-persona="direct" aria-pressed="false">Direct</button>
-                <button type="button" class="persona-tag" data-persona="intense" aria-pressed="false">Intense</button>
-                <button type="button" class="persona-tag" data-persona="savage" aria-pressed="true">Savage</button>
-              </div>
-            </div>
-
-            <div class="voice-control-group">
-              <span class="voice-control-label">Race moment</span>
-              <div class="moment-strip" role="group" aria-label="Race moment">
-                <button type="button" class="moment-pill" data-moment="overtaken" aria-pressed="true">Overtaken</button>
-                <button type="button" class="moment-pill" data-moment="redline" aria-pressed="false">Redlining HR</button>
-                <button type="button" class="moment-pill" data-moment="final" aria-pressed="false">Final kick</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="voice-stage" class="voice-stage" data-tone="behind" aria-live="polite">
-            <div class="voice-stage__top">
-              <div class="voice-stage__meta">
-                <span class="voice-stage__dot" aria-hidden="true"></span>
-                <span id="persona-moment-label">Overtaken · 4s back</span>
-              </div>
-              <button type="button" id="btn-persona-speak" class="persona-speak-btn" aria-label="Listen to Savage voice cue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                </svg>
-                <span>Listen</span>
-              </button>
-            </div>
-
-            <p id="persona-quote" class="voice-stage__quote">&ldquo;Overtaken! Cooked by your own shadow! 4 seconds back!&rdquo;</p>
-
-            <div class="voice-stage__foot">
-              <span class="voice-wave" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-              </span>
-              <span>Real line from Outsplit · Ducks over music &amp; Pocket Mode</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="workout-arc" aria-label="Sustainable training guidance across your workout">
-          <article class="arc-stage">
-            <div class="arc-stage__rail">
-              <span class="arc-node arc-node--cyan" aria-hidden="true"></span>
-              <span class="arc-when">Before you head out</span>
-            </div>
-            <div class="arc-specimen">
-              <div class="notif-mock">
-                <div class="notif-mock__row">
-                  <span class="notif-mock__badge notif-mock__badge--cyan">Best Window</span>
-                  <span class="notif-mock__time">Tue · 6:30 AM</span>
-                </div>
-                <strong class="notif-mock__title">62°F · 3 mph wind · Dry</strong>
-                <span class="notif-mock__sub">Best conditions in the next 3 days — legs fresh for a PR effort</span>
-              </div>
-            </div>
-            <div class="arc-body">
-              <h3>Pick the day your legs and the weather agree</h3>
-              <p>Forcing a PR tired into a stiff wind just digs a hole. Outsplit pairs your recovery and training load with 3-day wind, rain, temperature, and daylight forecasts — and notifies you when a real window opens.</p>
-            </div>
-          </article>
-
-          <article class="arc-stage">
-            <div class="arc-stage__rail">
-              <span class="arc-node arc-node--amber" aria-hidden="true"></span>
-              <span class="arc-when">8 minutes in</span>
-            </div>
-            <div class="arc-specimen">
-              <div class="readiness-mock">
-                <div class="notif-mock__row">
-                  <span class="notif-mock__badge notif-mock__badge--amber">Minute 8 Readiness</span>
-                  <span class="notif-mock__time">HR drift +6%</span>
-                </div>
-                <strong class="notif-mock__title">Early fatigue detected</strong>
-                <div class="readiness-mock__pill">1-tap Effort Cap · Ease ghost -5%</div>
-              </div>
-            </div>
-            <div class="arc-body">
-              <h3>Save an off day before you blow up</h3>
-              <p>When your heart rate climbs early during warmup, chasing an all-out pace turns a workout into a death march. One tap dials your ghost back 5% so you finish strong and stack sustainable fitness.</p>
-            </div>
-          </article>
-
-          <article class="arc-stage">
-            <div class="arc-stage__rail">
-              <span class="arc-node arc-node--ahead" aria-hidden="true"></span>
-              <span class="arc-when">The second you stop</span>
-            </div>
-            <div class="arc-specimen">
-              <div class="debrief-mini" aria-label="Sample Split Debrief">
-                <div class="notif-mock__row">
-                  <span class="notif-mock__badge notif-mock__badge--ahead">PR · 17s ahead</span>
-                  <span class="notif-mock__time">Harbor Loop</span>
-                </div>
-                <div class="debrief-splits">
-                  <div class="debrief-split">
-                    <span class="debrief-split__label">Mi 1–4</span>
-                    <div class="debrief-split__bar"><span class="debrief-split__fill debrief-split__fill--ahead" style="width: 45%;"></span></div>
-                    <span class="debrief-split__val debrief-split__val--ahead">-5s</span>
-                  </div>
-                  <div class="debrief-split">
-                    <span class="debrief-split__label">Climb</span>
-                    <div class="debrief-split__bar"><span class="debrief-split__fill debrief-split__fill--ahead" style="width: 90%;"></span></div>
-                    <span class="debrief-split__val debrief-split__val--ahead">-11s</span>
-                  </div>
-                  <div class="debrief-split">
-                    <span class="debrief-split__label">Flat</span>
-                    <div class="debrief-split__bar"><span class="debrief-split__fill debrief-split__fill--behind" style="width: 36%;"></span></div>
-                    <span class="debrief-split__val debrief-split__val--behind">+4s</span>
-                  </div>
-                  <div class="debrief-split">
-                    <span class="debrief-split__label">Kick</span>
-                    <div class="debrief-split__bar"><span class="debrief-split__fill debrief-split__fill--ahead" style="width: 45%;"></span></div>
-                    <span class="debrief-split__val debrief-split__val--ahead">-5s</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="arc-body">
-              <h3>See where you won it — and where you leaked</h3>
-              <p>Final time hides how the race unfolded. An instant on-device Split Debrief pinpoints the climb that put you ahead and the flat where seconds slipped away.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="true-pace" class="band" aria-labelledby="true-pace-heading">
-      <div class="container">
         <div class="section-intro section-intro--split">
           <h2 id="true-pace-heading">Headwinds and red lights shouldn’t cost you a PR.</h2>
-          <p class="section-lead">Outsplit never pads your speed or edits your stopwatch. True Pace re-runs your old ghost through today’s wind and strips traffic waits — so green means you genuinely beat your past effort.</p>
+          <p class="section-lead">Outsplit never pads your speed or edits your stopwatch. Your ghost re-rides your old ride in today’s conditions — wind, heat, and hills — without the red lights, so green means you genuinely beat yourself.</p>
         </div>
 
         <div class="true-pace-grid">
@@ -561,10 +387,39 @@
                 </div>
                 <div class="pace-switch" role="group" aria-label="Compare clock time and True Pace">
                   <button type="button" class="pace-btn" data-tp-mode="clock" aria-pressed="false">Clock time</button>
-                  <button type="button" class="pace-btn" data-tp-mode="true" aria-pressed="true">True Pace</button>
+                  <button type="button" class="pace-btn" data-tp-mode="true" aria-pressed="true">
+                    <svg class="tp-inline-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M 7.3 5.5 A 8.8 8.8 0 1 0 16.7 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <path d="M 12 1.8 L 15.2 14.6 L 12 12.2 L 8.8 14.6 Z" fill="currentColor"></path>
+                    </svg>
+                    <span>True Pace</span>
+                  </button>
                 </div>
               </div>
+
+              <div class="tp-delta-hero">
+                <div class="tp-delta-meta">
+                  <span class="tp-delta-label">You vs. Ghost</span>
+                  <strong id="tp-hero-delta" class="tp-hero-delta tp-hero-delta--ahead" aria-live="polite">17s ahead</strong>
+                </div>
+                <div class="tp-delta-track" aria-hidden="true">
+                  <div class="tp-delta-rail"></div>
+                  <div class="tp-gap-bar tp-gap-bar--left"></div>
+                  <div class="tp-gap-bar tp-gap-bar--right"></div>
+                  <div class="tp-finish-line"></div>
+                  <div class="tp-you-marker">
+                    <span class="tp-you-tag">YOU · FINISH</span>
+                    <span class="tp-you-dot"></span>
+                  </div>
+                  <div class="tp-ghost-carrier">
+                    <span class="tp-ghost-dot"></span>
+                    <span class="tp-ghost-tag">GHOST</span>
+                  </div>
+                </div>
+              </div>
+
               <table class="comparison-table">
+                <caption class="sr-only">Harbor Loop comparison: 11 mph headwind and 2 red lights</caption>
                 <thead>
                   <tr>
                     <th scope="col"><span class="sr-only">Step</span></th>
@@ -596,7 +451,7 @@
                   <tr class="cmp-result-row">
                     <td><strong>Result</strong></td>
                     <td colspan="2" class="cmp-result-cell">
-                      <span id="tp-result" class="cmp-result-badge cmp-result-badge--ahead">17s ahead</span>
+                      <span id="tp-result" class="cmp-result-badge cmp-result-badge--ahead">You: 17s ahead</span>
                     </td>
                   </tr>
                 </tbody>
@@ -612,38 +467,283 @@
                 <li class="tp-step-item">
                   <button type="button" class="tp-step" data-tp-step="stops" aria-pressed="false">
                     <span class="tp-step-num">2</span>
-                    <span class="tp-step-label">Strip red lights</span>
+                    <span class="tp-step-label">No red lights</span>
                     <strong class="tp-step-val cmp-num--ahead">5s ahead</strong>
                   </button>
                 </li>
                 <li class="tp-step-item">
                   <button type="button" class="tp-step" data-tp-step="wind" aria-pressed="true">
                     <span class="tp-step-num">3</span>
-                    <span class="tp-step-label">Ghost in today’s wind</span>
+                    <span class="tp-step-label">Today’s wind</span>
                     <strong class="tp-step-val cmp-num--ahead">17s ahead</strong>
                   </button>
                 </li>
               </ol>
             </div>
-            <p class="comparison-note">Your raw clock and speed are never altered — you always see both Clock time and True Pace. No bragging-rights inflation.</p>
+            <p class="comparison-note">Raw clock stays untouched. Toggle back anytime if you miss getting robbed by a crosswalk. <a href="https://app.outsplit.amod.io/" class="tp-note-link">Test it on two of your own GPX, TCX, or FIT files <span aria-hidden="true">&rarr;</span></a></p>
           </div>
 
           <div class="prose-stack">
             <div class="prose-block">
               <h3>Brake for intersections without torching your PR</h3>
-              <p>You shouldn’t have to gamble at a yellow light just to keep a split green. Smart Stops drop traffic-light waits automatically so you can stop safely and pick the race right back up.</p>
+              <p>Nobody should sprint a yellow light to save four seconds on a Tuesday loop. Traffic-light waits drop automatically so you can put a foot down and pick the race right back up.</p>
             </div>
 
             <div class="prose-block">
               <h3>Measure real fitness, not lucky weather</h3>
-              <p>A stiff headwind makes peak form look slow on a raw clock, while a tailwind hands out hollow records you’ll quietly take credit for anyway. Re-running your ghost through today’s wind and grade answers the real question: were you stronger today?</p>
+              <p>A stiff headwind or humid 90°F afternoon makes peak form look slow on a raw clock, while a tailwind hands out hollow records you’ll quietly take credit for anyway. Re-running your ghost through today’s weather and hills answers the only question that counts: were you actually faster?</p>
             </div>
 
             <div class="prose-block">
               <h3>Stop going out hot and dying in the final third</h3>
-              <p>Most PR attempts die heroically in mile four after an ego-fueled mile one. Outsplit spots where past efforts overcooked early climbs and builds a disciplined target you can hold all the way to the line.</p>
+              <p>Most PR attempts die heroically in mile four after an ego-fueled mile one. <strong>Smart PR</strong> puts extra effort into climbs and headwinds where watts buy the most seconds — or race a composite ghost stitched from your own fastest splits.</p>
             </div>
           </div>
+        </div>
+
+        <aside class="tp-science-strip" aria-label="Science behind True Pace">
+          <div class="tp-science-strip__copy">
+            <div class="tp-science-strip__head">
+              <svg class="tp-science-strip__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M 7.3 5.5 A 8.8 8.8 0 1 0 16.7 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M 12 1.8 L 15.2 14.6 L 12 12.2 L 8.8 14.6 Z" fill="currentColor"></path>
+              </svg>
+              <h3>Published physics, zero mystery math.</h3>
+            </div>
+            <p>Every adjustment is itemized right next to your unedited clock — no magic score you have to take on faith.</p>
+          </div>
+          <ul class="tp-science-tags" aria-label="Physics layers modeled">
+            <li>Aerodynamics &amp; air density</li>
+            <li>Heat &amp; humidity (WBGT)</li>
+            <li>Grade-adjusted pace</li>
+            <li>Altitude scaling</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="coach" class="band" aria-labelledby="coach-heading">
+      <div class="container">
+        <div class="section-intro section-intro--split">
+          <h2 id="coach-heading">Push when a PR is there.<br>Save the legs when it isn’t.</h2>
+          <p class="section-lead">At 175 bpm, a wall of six numbers is useless. One coach tells you what to do right now. The other picks the day your legs and the weather actually line up.</p>
+        </div>
+
+        <div class="coach-chapter">
+          <span class="coach-chapter__bar coach-chapter__bar--live" aria-hidden="true"></span>
+          <span class="coach-chapter__title">Live coaching</span>
+          <span class="coach-chapter__sep" aria-hidden="true"></span>
+          <span class="coach-chapter__desc">One clear cue at a time — on screen and in your ear</span>
+        </div>
+
+        <div class="yinyang-strip" aria-label="Visual and audio guidance">
+          <div class="yinyang-col">
+            <div class="yinyang-head">
+              <span class="yinyang-icon yinyang-icon--visual" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4.5" y="2.2" width="11" height="15.6" rx="2.2"></rect>
+                  <path d="M8 6.5h4M8 10h2.5"></path>
+                </svg>
+              </span>
+              <h3>Half-second reads on bars, tread, or erg</h3>
+            </div>
+            <p>Big numbers, side rails, and green-to-red flashes you can read in a glance — in a dark pain cave or blinding noon sun.</p>
+            <button type="button" class="inline-action" data-theme-toggle aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.4"></circle>
+                <path d="M10 2v1.8M10 16.2V18M4.34 4.34l1.27 1.27M14.39 14.39l1.27 1.27M2 10h1.8M16.2 10H18M4.34 15.66l1.27-1.27M14.39 5.61l1.27-1.27"></path>
+              </svg>
+              <span data-theme-label>Preview light mode</span>
+            </button>
+          </div>
+
+          <div class="yinyang-col">
+            <div class="yinyang-head">
+              <span class="yinyang-icon yinyang-icon--audio" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="9 4.5 5 7.8 2 7.8 2 12.2 5 12.2 9 15.5 9 4.5"></polygon>
+                  <path d="M12.6 7.2a4 4 0 0 1 0 5.6"></path>
+                  <path d="M15.4 4.6a7.8 7.8 0 0 1 0 10.8"></path>
+                </svg>
+              </span>
+              <h3>Live voice callouts over your music</h3>
+            </div>
+            <p>Mount your phone or stash it screen-off in your pocket. Outsplit turns down Spotify or podcasts whenever your ghost surges, your heart rate spikes, or it’s time to kick. Built-in media buttons let you skip ahead (definitely not podcast ads) without leaving the app.</p>
+          </div>
+        </div>
+
+        <div class="voice-band">
+          <div class="voice-controls-col">
+            <h3 class="voice-controls-title">Four voices — calm encouragement to mild hostility.</h3>
+            <p class="voice-controls-copy">Pick whoever actually gets you off the couch, from steady training partner to a coach convinced you’re coasting:</p>
+
+            <div class="voice-control-group">
+              <span class="voice-control-label">Coach voice</span>
+              <div class="persona-strip" role="group" aria-label="Coach voice persona">
+                <button type="button" class="persona-tag" data-persona="supportive" aria-pressed="false">Supportive</button>
+                <button type="button" class="persona-tag" data-persona="direct" aria-pressed="false">Direct</button>
+                <button type="button" class="persona-tag" data-persona="intense" aria-pressed="false">Intense</button>
+                <button type="button" class="persona-tag" data-persona="savage" aria-pressed="true">Savage</button>
+              </div>
+            </div>
+
+            <div class="voice-control-group">
+              <span class="voice-control-label">Race moment</span>
+              <div class="moment-strip" role="group" aria-label="Race moment">
+                <button type="button" class="moment-pill" data-moment="overtaken" aria-pressed="true">Overtaken</button>
+                <button type="button" class="moment-pill" data-moment="redline" aria-pressed="false">Redlining HR</button>
+                <button type="button" class="moment-pill" data-moment="final" aria-pressed="false">Final kick</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="voice-stage" class="voice-stage" data-tone="behind">
+            <svg class="voice-stage__bg" viewBox="0 0 420 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M0 60 C 22 60, 28 38, 44 38 C 60 38, 66 82, 82 82 C 98 82, 108 18, 128 18 C 148 18, 158 102, 178 102 C 198 102, 208 32, 228 32 C 248 32, 258 88, 278 88 C 298 88, 308 44, 328 44 C 348 44, 358 76, 378 76 C 398 76, 404 60, 420 60" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M0 60 C 30 60, 42 46, 62 46 C 82 46, 94 74, 114 74 C 134 74, 146 28, 168 28 C 190 28, 202 92, 224 92 C 246 92, 258 38, 280 38 C 302 38, 314 72, 336 72 C 358 72, 372 52, 392 52 C 406 52, 412 60, 420 60" stroke="currentColor" stroke-width="1.2" opacity="0.55" stroke-linecap="round"></path>
+            </svg>
+            <div class="voice-stage__top">
+              <div class="voice-stage__meta">
+                <span class="voice-stage__dot" aria-hidden="true"></span>
+                <span id="persona-moment-label">Overtaken · 4s back</span>
+              </div>
+              <button type="button" id="btn-persona-speak" class="persona-speak-btn" aria-pressed="false" aria-label="Listen to Savage voice cue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <span>Listen</span>
+              </button>
+            </div>
+
+            <p id="persona-quote" class="voice-stage__quote" aria-live="polite">&ldquo;Overtaken! Cooked by your own shadow! 4 seconds back!&rdquo;</p>
+
+            <div class="voice-stage__foot">
+              <span class="voice-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </span>
+              <span>Taken straight from the app · Lowers your music · Works screen-off</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-chapter coach-chapter--adaptive">
+          <span class="coach-chapter__bar coach-chapter__bar--adaptive" aria-hidden="true"></span>
+          <span class="coach-chapter__title">Adaptive coaching</span>
+          <span class="coach-chapter__sep" aria-hidden="true"></span>
+          <span class="coach-chapter__desc">Picks the right day to push, catches flat legs mid-session, and turns every finish into your next game plan</span>
+        </div>
+
+        <div class="workout-arc" aria-label="Sustainable training guidance across your workout">
+          <article class="arc-stage">
+            <div class="arc-stage__rail">
+              <span class="arc-step arc-step--cyan" aria-hidden="true">01</span>
+              <span class="arc-when">Before you head out</span>
+            </div>
+            <div class="arc-specimen">
+              <div class="notif-mock">
+                <div class="notif-mock__row">
+                  <span class="notif-mock__badge notif-mock__badge--cyan">Best window</span>
+                  <span class="notif-mock__time">Tue · 6:30 AM</span>
+                </div>
+                <strong class="notif-mock__title">62°F · 3 mph wind · Dry</strong>
+                <svg class="arc-trace" viewBox="0 0 220 36" fill="none" aria-hidden="true">
+                  <line x1="0" y1="24" x2="220" y2="24" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <path d="M0 9 C 24 8, 40 15, 62 13 C 82 11, 100 22, 120 26 C 134 28, 144 26, 154 19 C 172 9, 194 11, 220 7" stroke="var(--athlete)" stroke-width="2" stroke-linecap="round"></path>
+                  <circle cx="122" cy="26" r="6.5" fill="var(--athlete)" opacity="0.22"></circle>
+                  <circle cx="122" cy="26" r="3.4" fill="var(--athlete)" stroke="var(--surface)" stroke-width="1.5"></circle>
+                  <text x="2" y="34" fill="var(--text-muted)" font-size="7" font-weight="600">SUN</text>
+                  <text x="54" y="34" fill="var(--text-muted)" font-size="7" font-weight="600">MON</text>
+                  <text x="110" y="15" fill="var(--athlete)" font-size="7" font-weight="700">3 MPH</text>
+                  <text x="196" y="34" fill="var(--text-muted)" font-size="7" font-weight="600">WED</text>
+                </svg>
+                <span class="notif-mock__sub">Calmest window in 3 days — legs fresh for a PR effort</span>
+              </div>
+            </div>
+            <div class="arc-body">
+              <h3>Pick the day your legs and the weather agree</h3>
+              <p>Forcing a PR into a headwind two days after squats just digs a hole. Outsplit weighs your recent workouts, HRV, and leg soreness against three days of wind, heat, wet roads, and sunset — and pings you when fresh legs meet good weather.</p>
+            </div>
+          </article>
+
+          <article class="arc-stage">
+            <div class="arc-stage__rail">
+              <span class="arc-step arc-step--amber" aria-hidden="true">02</span>
+              <span class="arc-when">10+ minutes in</span>
+            </div>
+            <div class="arc-specimen">
+              <div class="readiness-mock">
+                <div class="notif-mock__row">
+                  <span class="notif-mock__badge notif-mock__badge--amber">Live readiness</span>
+                  <span class="notif-mock__time">W/bpm -10%</span>
+                </div>
+                <strong class="notif-mock__title">Heavy legs detected</strong>
+                <svg class="arc-trace" viewBox="0 0 220 36" fill="none" aria-hidden="true">
+                  <line x1="0" y1="18" x2="220" y2="18" stroke="var(--ghost)" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"></line>
+                  <text x="2" y="13" fill="var(--ghost)" font-size="6.8" font-weight="700">BASELINE</text>
+                  <path d="M0 10 L 36 11 L 70 10 L 100 14 L 130 22 L 162 26 L 194 28 L 218 29" stroke="var(--ghost)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="194" cy="28" r="6" fill="var(--ghost)" opacity="0.2"></circle>
+                  <circle cx="194" cy="28" r="3.2" fill="var(--ghost)" stroke="var(--surface)" stroke-width="1.5"></circle>
+                </svg>
+                <div class="readiness-mock__pill">1-tap effort cap · Ease ghost -5%</div>
+              </div>
+            </div>
+            <div class="arc-body">
+              <h3>Save an off day before you blow up</h3>
+              <p>On the bike with HR, a 4-minute post-warm-up check catches heavy legs before your ride turns into a death march. One tap dials your ghost down so you still finish strong instead of limping home.</p>
+            </div>
+          </article>
+
+          <article class="arc-stage">
+            <div class="arc-stage__rail">
+              <span class="arc-step arc-step--ahead" aria-hidden="true">03</span>
+              <span class="arc-when">The second you stop</span>
+            </div>
+            <div class="arc-specimen">
+              <div class="debrief-mini" aria-label="Sample split debrief">
+                <div class="notif-mock__row">
+                  <span class="notif-mock__badge notif-mock__badge--ahead">PR · 17s ahead</span>
+                  <span class="notif-mock__time">Harbor Loop</span>
+                </div>
+                <div class="debrief-axis-hint" aria-hidden="true">
+                  <span></span>
+                  <div class="debrief-axis-labels">
+                    <span class="debrief-axis-ahead">Ahead (−)</span>
+                    <span class="debrief-axis-zero">0</span>
+                    <span class="debrief-axis-behind">Leaked (+)</span>
+                  </div>
+                  <span></span>
+                </div>
+                <div class="debrief-splits">
+                  <div class="debrief-split">
+                    <span class="debrief-split__label">Mi 1–4</span>
+                    <div class="debrief-split__bar"><span class="debrief-split__fill debrief-split__fill--ahead" style="width: 21%;"></span></div>
+                    <span class="debrief-split__val debrief-split__val--ahead">-5s</span>
+                  </div>
+                  <div class="debrief-split">
+                    <span class="debrief-split__label">Climb</span>
+                    <div class="debrief-split__bar"><span class="debrief-split__fill debrief-split__fill--ahead" style="width: 46%;"></span></div>
+                    <span class="debrief-split__val debrief-split__val--ahead">-11s</span>
+                  </div>
+                  <div class="debrief-split">
+                    <span class="debrief-split__label">Flat</span>
+                    <div class="debrief-split__bar"><span class="debrief-split__fill debrief-split__fill--behind" style="width: 17%;"></span></div>
+                    <span class="debrief-split__val debrief-split__val--behind">+4s</span>
+                  </div>
+                  <div class="debrief-split">
+                    <span class="debrief-split__label">Kick</span>
+                    <div class="debrief-split__bar"><span class="debrief-split__fill debrief-split__fill--ahead" style="width: 21%;"></span></div>
+                    <span class="debrief-split__val debrief-split__val--ahead">-5s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="arc-body">
+              <h3>See where you won it — and where you gave it back</h3>
+              <p>Final time hides the story. Your True Pace debrief pins down the climb that saved you and the flat where you bled seconds — then builds your next Smart PR plan around fixing it.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -652,11 +752,15 @@
       <div class="container">
         <div class="section-intro section-intro--split">
           <h2 id="modes-heading">Six modes. One cockpit.<br>Zero off-season.</h2>
-          <p class="section-lead">Carry the same ghost-racing focus from summer roads to a winter smart trainer, treadmill, erg, or mountain trail. Select any mode to load its live cockpit above.</p>
+          <p class="section-lead">Same ghost, whether it’s July asphalt or a January basement trainer. Select any mode to load it above.</p>
         </div>
 
         <div class="mode-matrix">
-          <a href="#cockpit" class="mode-cell is-active" data-select-mode="ride">
+          <a href="#cockpit" class="mode-cell is-active" data-select-mode="ride" aria-current="true">
+            <svg class="mode-cell__watermark" viewBox="0 0 120 80" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true">
+              <path d="M0 74 L24 62 L44 68 L70 34 L94 50 L120 18 L120 80 L0 80 Z" fill="currentColor" opacity="0.22"></path>
+              <path d="M0 74 L24 62 L44 68 L70 34 L94 50 L120 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
             <div class="mode-cell__top">
               <span class="mode-cell__name">
                 <svg class="sport-icon sport-icon--ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -674,6 +778,11 @@
           </a>
 
           <a href="#cockpit" class="mode-cell" data-select-mode="spin">
+            <svg class="mode-cell__watermark" viewBox="0 0 120 80" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true">
+              <circle cx="102" cy="68" r="24" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="102" cy="68" r="40" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="102" cy="68" r="56" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 5"></circle>
+            </svg>
             <div class="mode-cell__top">
               <span class="mode-cell__name">
                 <svg class="sport-icon sport-icon--ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -688,11 +797,19 @@
               </span>
               <span class="mode-cell__sig">WATTS · BLE FTMS</span>
             </div>
-            <p class="mode-cell__desc">Indoor smart trainers and spin bikes with exact watt and cadence ghost targets.</p>
+            <p class="mode-cell__desc">Smart trainers and spin bikes. Same ghost, zero red lights, much louder box fan.</p>
             <span class="mode-cell__action" data-mode-action>Load in cockpit &uarr;</span>
           </a>
 
           <a href="#cockpit" class="mode-cell" data-select-mode="run">
+            <svg class="mode-cell__watermark" viewBox="0 0 120 80" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true">
+              <line x1="18" y1="68" x2="112" y2="68" stroke="currentColor" stroke-width="2"></line>
+              <line x1="28" y1="68" x2="28" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line>
+              <line x1="48" y1="68" x2="48" y2="38" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line>
+              <line x1="68" y1="68" x2="68" y2="50" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line>
+              <line x1="88" y1="68" x2="88" y2="28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line>
+              <line x1="106" y1="68" x2="106" y2="42" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line>
+            </svg>
             <div class="mode-cell__top">
               <span class="mode-cell__name">
                 <svg class="sport-icon sport-icon--ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -710,6 +827,12 @@
           </a>
 
           <a href="#cockpit" class="mode-cell" data-select-mode="tread">
+            <svg class="mode-cell__watermark" viewBox="0 0 120 80" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true">
+              <line x1="10" y1="74" x2="120" y2="54" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></line>
+              <line x1="16" y1="60" x2="120" y2="41" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+              <line x1="22" y1="46" x2="120" y2="28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></line>
+              <line x1="34" y1="32" x2="120" y2="16" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 5" stroke-linecap="round"></line>
+            </svg>
             <div class="mode-cell__top">
               <span class="mode-cell__name">
                 <svg class="sport-icon sport-icon--ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -722,11 +845,14 @@
               </span>
               <span class="mode-cell__sig">/MI · BELT + INCLINE</span>
             </div>
-            <p class="mode-cell__desc">Smart treadmills, footpods, or zero-sensor Manual Belt speed and incline pacing.</p>
+            <p class="mode-cell__desc">Smart treadmills, footpods, or manual speed-and-incline pacing for that squeaky gym treadmill from 2009.</p>
             <span class="mode-cell__action" data-mode-action>Load in cockpit &uarr;</span>
           </a>
 
           <a href="#cockpit" class="mode-cell" data-select-mode="row">
+            <svg class="mode-cell__watermark" viewBox="0 0 120 80" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true">
+              <path d="M4 68 L22 68 L30 28 L38 68 L52 68 L60 22 L68 68 L82 68 L90 32 L98 68 L118 68" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
             <div class="mode-cell__top">
               <span class="mode-cell__name">
                 <svg class="sport-icon sport-icon--ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -741,11 +867,17 @@
               </span>
               <span class="mode-cell__sig">/500M · ERG SPLIT</span>
             </div>
-            <p class="mode-cell__desc">Concept2 PM5 and FTMS ergs with live /500m meter gaps, watts, and stroke-rate cues.</p>
+            <p class="mode-cell__desc">Concept2 PM5 and Bluetooth rowers with live /500m splits, meter gaps, watts, and stroke rate.</p>
             <span class="mode-cell__action" data-mode-action>Load in cockpit &uarr;</span>
           </a>
 
           <a href="#cockpit" class="mode-cell" data-select-mode="hike">
+            <svg class="mode-cell__watermark" viewBox="0 0 120 80" preserveAspectRatio="xMaxYMax slice" fill="none" aria-hidden="true">
+              <path d="M22 80 C 32 54, 62 42, 120 40" stroke="currentColor" stroke-width="1.6"></path>
+              <path d="M40 80 C 48 60, 74 52, 120 50" stroke="currentColor" stroke-width="1.8"></path>
+              <path d="M58 80 C 66 66, 86 62, 120 60" stroke="currentColor" stroke-width="2"></path>
+              <path d="M4 80 C 16 44, 52 28, 120 26" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4"></path>
+            </svg>
             <div class="mode-cell__top">
               <span class="mode-cell__name">
                 <svg class="sport-icon sport-icon--ledger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -760,7 +892,7 @@
               </span>
               <span class="mode-cell__sig">/MI · STEEP GRADE</span>
             </div>
-            <p class="mode-cell__desc">Steep trail climbs with slope-adjusted velocity targets and automatic summit pause detection.</p>
+            <p class="mode-cell__desc">Steep climbs paced by grade, with automatic pauses when you stop at the top to pretend you’re admiring the view.</p>
             <span class="mode-cell__action" data-mode-action>Load in cockpit &uarr;</span>
           </a>
         </div>
@@ -771,19 +903,18 @@
             <div class="specs-col">
               <h3>Bluetooth &amp; device sensors</h3>
               <ul>
-                <li><strong>Ride &amp; Spin:</strong> GPS, BLE FTMS smart trainers &amp; spin bikes, Cycling Power, Speed &amp; Cadence, Heart Rate, barometric grade.</li>
-                <li><strong>Run &amp; Tread:</strong> GPS, BLE FTMS treadmills, Footpods, Heart Rate, or zero-sensor Manual Belt speed &amp; incline controls.</li>
-                <li><strong>Row:</strong> Concept2 PM5, BLE FTMS rowers, Heart Rate, drag factor tracking.</li>
-                <li><strong>Hike:</strong> GPS, elevation grade, Heart Rate, Smart Stops tuned for summit &amp; trail pauses.</li>
+                <li><strong>Ride &amp; Spin:</strong> GPS, BLE FTMS smart trainers &amp; spin bikes, cycling power, speed &amp; cadence, heart rate, barometric grade.</li>
+                <li><strong>Run &amp; Tread:</strong> GPS, BLE FTMS treadmills, footpods, heart rate, or zero-sensor manual belt speed &amp; incline controls.</li>
+                <li><strong>Row:</strong> Concept2 PM5, BLE FTMS rowers, heart rate, drag factor tracking.</li>
+                <li><strong>Hike:</strong> GPS, elevation grade, heart rate, smart stops tuned for summit &amp; trail pauses.</li>
               </ul>
             </div>
             <div class="specs-col">
-              <h3>Physics &amp; training load models</h3>
+              <h3>Science &amp; training models</h3>
               <ul>
-                <li><strong>Cycling:</strong> Aerodynamic drag, rolling resistance, air density, and elevation grade solved against weather wind vectors.</li>
-                <li><strong>Running &amp; Treadmill:</strong> Minetti metabolic grade cost and Pugh &amp; Davies wind resistance models.</li>
-                <li><strong>Hiking:</strong> Tobler slope-dependent hiking velocity model.</li>
-                <li><strong>Adaptive Coach:</strong> Cross-sport fitness, fatigue, and form tracking (CTL/ATL/TSB) with 80/20 intensity balance.</li>
+                <li><strong>True Pace:</strong> Published cycling aerodynamics, moist air density, asymmetric running wind resistance, outdoor heat-stress (WBGT), grade-adjusted pace, and altitude scaling.</li>
+                <li><strong>Smart PR &amp; erg:</strong> Marginal time-saved climb and headwind pacing, plus Concept2 wattage-first split averaging.</li>
+                <li><strong>Adaptive coaching:</strong> Cross-sport fitness/fatigue modeling, rolling HRV baselines, post-rain road-drying forecasts, and lifting leg-recovery tracking.</li>
               </ul>
             </div>
           </div>
@@ -791,22 +922,57 @@
       </div>
     </section>
 
-    <section id="privacy" class="privacy-band" aria-labelledby="privacy-heading">
+    <section id="faq" class="band" aria-labelledby="home-faq-heading">
+      <div class="container faq-container">
+        <div class="section-intro faq-intro">
+          <h2 id="home-faq-heading">Quick answers before you lace up.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>I already ride with a bike computer or GPS watch — why use my phone?</summary>
+            <p>Keep your head unit. Run Outsplit screen-off in your pocket for voice coaching and cues, or sync your head-unit rides via Health Connect or FIT import for True Pace debriefs and weather-matched ride windows.</p>
+          </details>
+
+          <details>
+            <summary>Can I trust True Pace, or turn it off?</summary>
+            <p>Your raw stopwatch and speed are never edited. Every adjustment is shown separately beside your raw clock, and you can switch smart stops (Off / Traffic / All) or weather normalization off anytime.</p>
+          </details>
+
+          <details>
+            <summary>What if Android kills the app in my pocket mid-workout?</summary>
+            <p>Outdoor sessions run as an Android foreground service and save progress periodically as you go (every 60 s outdoors, every 15 s indoors, plus on pause), so you can recover your workout up to the last save.</p>
+          </details>
+
+          <details>
+            <summary>Do I have to start from scratch with zero ghosts?</summary>
+            <p>No. Import your existing rides, runs, and rows on day one via Android Health Connect, Google Health, or standard FIT, GPX, and TCX files — or drop two files into <a href="https://app.outsplit.amod.io/">app.outsplit.amod.io</a> right now to test True Pace.</p>
+          </details>
+
+          <details>
+            <summary>How is this different from social workout apps?</summary>
+            <p>Social apps are feeds for kudos and raw segment clocks. Outsplit is you vs. your own best, fair to today’s wind, heat, and red lights — stored on your device with no account or leaderboard noise. Mobile and the web companion each store data locally on their own device or browser, with manual FIT, GPX, or TCX export or Health Connect bridging devices.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="privacy-band band--surface" aria-labelledby="privacy-heading">
       <div class="container privacy-strip">
         <div class="privacy-lead">
-          <h2 id="privacy-heading">Your routes and heart rate stay on your device.</h2>
-          <p>Start racing in seconds — no login wall, no vendor cloud logging routes from your front door, and no subscription holding your own history hostage.</p>
+          <h2 id="privacy-heading">Your workouts are stored on your device.</h2>
+          <p>Start racing in seconds. No account required, and no cloud logging routes starting from your front door.</p>
           <a href="./privacy/" class="link-secondary">Read the Privacy Policy</a>
         </div>
 
         <div class="privacy-points">
           <div class="privacy-point">
             <strong>No Outsplit account or cloud</strong>
-            <p>No sign-up wall, no social feed to perform for, and no central database. Mobile and the Web Companion each store workouts locally on their own device or browser.</p>
+            <p>No sign-up wall, no social feed to perform for, and no central database. Mobile and web each store workouts locally on their own device or browser.</p>
           </div>
           <div class="privacy-point">
-            <strong>Zero ads or app trackers</strong>
-            <p>No advertising SDKs, no in-app analytics beacons, and no selling or brokering of your biometric or location history.</p>
+            <strong>Zero ads or in-app trackers</strong>
+            <p>No ad trackers, no in-app analytics, and no selling where you ride or how hard you breathe. Weather, stop, place-name, and map lookups contact outside services when enabled — you control them in Settings and on the map.</p>
           </div>
           <div class="privacy-point">
             <strong>Bring your existing PRs</strong>
@@ -817,14 +983,18 @@
     </section>
 
     <section class="cta-band" aria-labelledby="cta-heading">
+      <svg class="cta-horizon" viewBox="0 0 1200 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M-20 176 C 180 156, 360 122, 560 108 C 760 94, 960 90, 1220 72" stroke="var(--ghost)" stroke-width="2.2" stroke-dasharray="9 8" opacity="0.28" stroke-linecap="round"></path>
+        <path d="M-20 198 C 190 186, 380 144, 580 100 C 780 56, 980 42, 1220 26" stroke="var(--athlete)" stroke-width="2.6" opacity="0.34" stroke-linecap="round"></path>
+      </svg>
       <div class="container cta-inner">
         <div class="cta-copy">
           <h2 id="cta-heading">Your past self set the mark. Go take it.</h2>
-          <p>Jump into an interactive ghost race in your browser right now — no sign-up — or claim a spot in the Android beta and iOS waitlist.</p>
+          <p>Race a ghost in your browser right now — no sign-up. Or join the Android beta (iOS folks: waitlist, sorry).</p>
         </div>
         <div class="cta-actions">
-          <a href="https://forms.gle/fzGRm5iuUiDh3dDw9" target="_blank" rel="noopener noreferrer" class="btn-primary" data-beta-link>Join the mobile beta <span aria-hidden="true">&rarr;</span></a>
-          <a href="https://app.outsplit.amod.io/?demo=ride" class="btn-secondary">Try the live demo <span aria-hidden="true">&#8599;</span></a>
+          <a href="https://forms.gle/fzGRm5iuUiDh3dDw9" target="_blank" rel="noopener noreferrer" class="btn-primary" data-beta-link>Join the mobile beta <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://app.outsplit.amod.io/?demo=ride" class="btn-secondary" data-demo-link>Try the live demo <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>

@@ -54,8 +54,8 @@
           <span class="wordmark">OUTSPLIT</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
+          <a href="../#true-pace" class="nav-true-pace"><svg class="nav-tp-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 7.3 5.5 A 8.8 8.8 0 1 0 16.7 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M 12 1.8 L 15.2 14.6 L 12 12.2 L 8.8 14.6 Z" fill="currentColor"></path></svg>True Pace</a>
           <a href="../#coach">Coaching</a>
-          <a href="../#true-pace">True Pace</a>
           <a href="../#modes">Sports</a>
           <a href="../privacy/" aria-current="page">Privacy</a>
           <a href="../support/">Support</a>
@@ -114,7 +114,7 @@
           <ul>
             <li><strong>No Outsplit backend servers</strong> receive or store your workouts, routes, or personal details.</li>
             <li><strong>No user accounts</strong> or sign-up walls are required to use Outsplit.</li>
-            <li><strong>No analytics or telemetry trackers</strong> inside the app, <strong>no crash-reporting trackers</strong>, and <strong>no advertising SDKs</strong>.</li>
+            <li><strong>No analytics or tracking SDKs</strong> inside the app, <strong>no crash-reporting trackers</strong>, and <strong>no advertising SDKs</strong>.</li>
           </ul>
           <p>
             On mobile, all workouts, routes, split histories, body metrics, sensor pairings, and
@@ -146,7 +146,7 @@
                   <td>Optional (only while actively recording an outdoor Ride, Run, or Hike)</td>
                   <td>
                     Track live speed, pace, distance, elevation grade, and ghost gap, including
-                    screen-off Pocket Mode with a visible active-recording notification. Never
+                    screen-off pocket mode with a visible active-recording notification. Never
                     tracks you in the background when you are not recording.
                   </td>
                   <td>
@@ -163,7 +163,7 @@
                     treadmills, rowers, Concept2 PM5 ergometers, cycling power/cadence meters, and
                     running footpods.
                   </td>
-                  <td>None. Live sensor data never leaves your device.</td>
+                  <td>None. Live sensor data is stored and processed on your device.</td>
                 </tr>
                 <tr>
                   <td><strong>Android Health Connect</strong></td>
@@ -183,7 +183,7 @@
                     weight directly from Google onto your device or browser.
                   </td>
                   <td>
-                    Direct device-to-Google requests only. Tokens stay on your device/browser and
+                    Direct device-to-Google requests only. Tokens are stored on your device/browser and
                     are never sent to Outsplit or third parties.
                   </td>
                 </tr>
@@ -200,7 +200,7 @@
                   <td><strong>Notifications &amp; Audio</strong></td>
                   <td>Optional / active recording</td>
                   <td>
-                    Deliver optional Best Windows weather alerts, display the active-recording
+                    Deliver optional best windows weather alerts, display the active-recording
                     notification, duck music or podcasts during spoken cues, and keep timing
                     reliable while active.
                   </td>
@@ -210,8 +210,8 @@
                   <td><strong>Optional Weather, Map &amp; Route Lookups</strong></td>
                   <td>Optional / route features</td>
                   <td>
-                    Fetch historical/forecast weather for True Pace and Best Windows, classify
-                    traffic signals for Smart Stops, name routes by nearby landmarks, and display
+                    Fetch historical/forecast weather for True Pace and best windows, classify
+                    traffic signals for smart stops, name routes by nearby landmarks, and display
                     map tiles.
                   </td>
                   <td>
@@ -230,7 +230,7 @@
             <li>
               <strong>Outdoor GPS &amp; Barometer:</strong> On mobile, location and barometric
               elevation are accessed only while you are actively recording an outdoor Ride, Run, or
-              Hike (including screen-off Pocket Mode via an explicit, user-visible recording
+              Hike (including screen-off pocket mode via an explicit, user-visible recording
               notification). Outsplit does not request or collect background location when you are
               not recording.
             </li>
@@ -239,7 +239,7 @@
               connect directly on-device to your paired heart-rate straps, FTMS indoor trainers,
               treadmills, rowers, Concept2 PM5 ergometers, cycling power/speed/cadence sensors, and
               running footpods. Bluetooth scanning is never used to infer your location, and sensor
-              data never leaves your device.
+              data is stored and processed on your device.
             </li>
             <li>
               <strong>Local File Import &amp; Export:</strong> You can import <code>.gpx</code>,
@@ -340,8 +340,8 @@
           <p>
             When you use optional weather, stop-classification, route-naming, or map-viewing
             features, Outsplit makes direct, strictly functional HTTPS requests from your device or
-            browser. You can disable weather &amp; forecast lookups, auto-named routes, and Smart
-            Stops (<code>Off</code>) individually in Settings at any time.
+            browser. You can disable weather &amp; forecast lookups, auto-named routes, and smart
+            stops (<code>Off</code>) individually in Settings at any time.
           </p>
           <ul>
             <li>
@@ -349,13 +349,13 @@
               <code>archive-api.open-meteo.com</code>): receives the workout date/time and coarse
               start coordinates rounded to <code>0.01°</code> (~1.1 km) to fetch historical or
               forecast wind, temperature, humidity, and air pressure for True Pace physics and
-              Best Windows.
+              best windows.
             </li>
             <li>
               <strong>OpenStreetMap Overpass &amp; Photon (Komoot)</strong>
               (<code>overpass-api.de</code>, <code>overpass.kumi.systems</code>,
               <code>photon.komoot.io</code>): receives route bounds or stop/start coordinates to
-              classify traffic signals for Smart Stops and (as a fallback to your device's built-in
+              classify traffic signals for smart stops and (as a fallback to your device's built-in
               OS geocoder, and on Web) optionally name routes by nearby roads, parks, or cities.
             </li>
             <li>
