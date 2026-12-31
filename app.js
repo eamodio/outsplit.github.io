@@ -486,10 +486,21 @@
     if (pauseBtn) {
       const pauseIcon = pauseBtn.querySelector('.icon-pause');
       const playIcon = pauseBtn.querySelector('.icon-play');
-      pauseBtn.setAttribute('aria-pressed', String(paused));
-      pauseBtn.setAttribute('aria-label', paused ? 'Resume workout preview' : 'Pause workout preview');
-      if (pauseIcon) pauseIcon.hidden = paused;
-      if (playIcon) playIcon.hidden = !paused;
+      pauseBtn.disabled = !hasLoop;
+      if (!hasLoop) {
+        pauseBtn.setAttribute('aria-pressed', 'false');
+        pauseBtn.setAttribute('aria-label', 'Static mode preview');
+        pauseBtn.setAttribute('title', 'Static mode preview');
+        if (pauseIcon) pauseIcon.hidden = false;
+        if (playIcon) playIcon.hidden = true;
+      } else {
+        const label = paused ? 'Resume workout preview' : 'Pause workout preview';
+        pauseBtn.setAttribute('aria-pressed', String(paused));
+        pauseBtn.setAttribute('aria-label', label);
+        pauseBtn.setAttribute('title', label);
+        if (pauseIcon) pauseIcon.hidden = paused;
+        if (playIcon) playIcon.hidden = !paused;
+      }
     }
     if (loopStatusBtn && loopLabelEl) {
       loopStatusBtn.disabled = !hasLoop;
@@ -526,9 +537,9 @@
   }
 
   function togglePause() {
+    if (!SCENARIOS[activeMode].frames) return;
     pauseReason = isLoopPaused() ? 'none' : 'user';
     syncPauseUI();
-    if (!SCENARIOS[activeMode].frames) return;
     if (isLoopPaused()) {
       stopLoop();
     } else {
@@ -925,6 +936,9 @@
 
   if (personaSpeakBtn && hasSpeech) {
     personaSpeakBtn.addEventListener('click', speakActivePersona);
+    window.addEventListener('pagehide', () => {
+      if (isSpeaking) stopSpeaking();
+    });
   }
 
   function handleReducedMotionChange(event) {

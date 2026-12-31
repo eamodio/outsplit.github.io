@@ -1390,12 +1390,17 @@ button {
   transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease, transform 120ms ease;
 }
 
-.cockpit-ctrl:hover {
+.cockpit-ctrl:hover:not(:disabled) {
   border-color: var(--border-strong);
 }
 
-.cockpit-ctrl:active {
+.cockpit-ctrl:active:not(:disabled) {
   transform: translateY(1px);
+}
+
+.cockpit-ctrl:disabled {
+  opacity: 0.42;
+  cursor: default;
 }
 
 .cockpit-ctrl svg {
@@ -3881,5 +3886,6 @@ button {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
