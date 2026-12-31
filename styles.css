@@ -244,7 +244,9 @@ button {
 .site-nav a:focus-visible,
 .mode-cell:focus-visible,
 .pace-btn:focus-visible,
-.cockpit-ctrl:focus-visible {
+.cockpit-ctrl:focus-visible,
+.specs-drawer summary:focus-visible,
+.faq-list summary:focus-visible {
   outline-offset: -2px;
 }
 
@@ -2797,7 +2799,6 @@ button {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--athlete) 42%, transparent);
   text-underline-offset: 3px;
-  white-space: nowrap;
 }
 
 .tp-note-link:hover {
@@ -3642,7 +3643,7 @@ button {
   .workout-arc,
   .true-pace-grid,
   .privacy-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 

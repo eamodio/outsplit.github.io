@@ -341,7 +341,8 @@
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeMode = 'ride';
   let rideFrameIndex = reducedMotionQuery.matches ? 2 : 0;
-  let loopPaused = reducedMotionQuery.matches;
+  let pauseReason = reducedMotionQuery.matches ? 'reduced-motion' : 'none';
+  const isLoopPaused = () => pauseReason !== 'none';
   let loopTimer = null;
   const lastGroupMode = { cycling: 'ride', running: 'run' };
 
@@ -481,13 +482,14 @@
 
   function syncPauseUI() {
     const hasLoop = Boolean(SCENARIOS[activeMode].frames);
+    const paused = isLoopPaused();
     if (pauseBtn) {
       const pauseIcon = pauseBtn.querySelector('.icon-pause');
       const playIcon = pauseBtn.querySelector('.icon-play');
-      pauseBtn.setAttribute('aria-pressed', String(loopPaused));
-      pauseBtn.setAttribute('aria-label', loopPaused ? 'Resume workout preview' : 'Pause workout preview');
-      if (pauseIcon) pauseIcon.hidden = loopPaused;
-      if (playIcon) playIcon.hidden = !loopPaused;
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.setAttribute('aria-label', paused ? 'Resume workout preview' : 'Pause workout preview');
+      if (pauseIcon) pauseIcon.hidden = paused;
+      if (playIcon) playIcon.hidden = !paused;
     }
     if (loopStatusBtn && loopLabelEl) {
       loopStatusBtn.disabled = !hasLoop;
@@ -497,8 +499,8 @@
         loopLabelEl.textContent = `${SCENARIOS[activeMode].label} preview`;
       } else {
         loopStatusBtn.dataset.static = 'false';
-        loopStatusBtn.setAttribute('aria-pressed', String(loopPaused));
-        loopLabelEl.textContent = loopPaused ? 'Paused' : 'Live race loop';
+        loopStatusBtn.setAttribute('aria-pressed', String(paused));
+        loopLabelEl.textContent = paused ? 'Paused' : 'Live race loop';
       }
     }
   }
@@ -512,9 +514,9 @@
 
   function startLoop() {
     stopLoop();
-    if (loopPaused || !SCENARIOS[activeMode].frames) return;
+    if (isLoopPaused() || !SCENARIOS[activeMode].frames) return;
     loopTimer = window.setInterval(() => {
-      if (loopPaused || !SCENARIOS[activeMode].frames) {
+      if (isLoopPaused() || !SCENARIOS[activeMode].frames) {
         stopLoop();
         return;
       }
@@ -524,14 +526,10 @@
   }
 
   function togglePause() {
-    if (!SCENARIOS[activeMode].frames) {
-      loopPaused = !loopPaused;
-      syncPauseUI();
-      return;
-    }
-    loopPaused = !loopPaused;
+    pauseReason = isLoopPaused() ? 'none' : 'user';
     syncPauseUI();
-    if (loopPaused) {
+    if (!SCENARIOS[activeMode].frames) return;
+    if (isLoopPaused()) {
       stopLoop();
     } else {
       startLoop();
@@ -644,7 +642,7 @@
     if (announce) {
       track('mode_select', { mode: nextMode });
     }
-    if (SCENARIOS[activeMode].frames && !loopPaused) {
+    if (SCENARIOS[activeMode].frames && !isLoopPaused()) {
       startLoop();
     } else {
       stopLoop();
@@ -805,6 +803,7 @@
   let activePersona = 'savage';
   let activeMoment = 'overtaken';
   let isSpeaking = false;
+  let speakToken = 0;
   const personaBtns = Array.from(document.querySelectorAll('[data-persona]'));
   const momentBtns = Array.from(document.querySelectorAll('[data-moment]'));
   const voiceStageEl = document.getElementById('voice-stage');
@@ -840,6 +839,7 @@
   }
 
   function stopSpeaking() {
+    speakToken += 1;
     if (hasSpeech) {
       try {
         window.speechSynthesis.cancel();
@@ -876,21 +876,31 @@
     const m = MOMENTS[activeMoment];
     if (!p || !m) return;
     stopSpeaking();
+    const token = ++speakToken;
     track('voice_cue_play', { persona: activePersona, moment: activeMoment });
     const utterance = new SpeechSynthesisUtterance(m.lines[activePersona]);
     utterance.rate = p.rate;
     utterance.pitch = p.pitch;
     utterance.onstart = () => {
+      if (token !== speakToken) return;
       syncSpeakButton(true);
     };
     utterance.onend = () => {
+      if (token !== speakToken) return;
       syncSpeakButton(false);
     };
     utterance.onerror = () => {
+      if (token !== speakToken) return;
       syncSpeakButton(false);
     };
     syncSpeakButton(true);
-    window.speechSynthesis.speak(utterance);
+    try {
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      if (token === speakToken) {
+        syncSpeakButton(false);
+      }
+    }
   }
 
   for (const btn of personaBtns) {
@@ -919,14 +929,20 @@
 
   function handleReducedMotionChange(event) {
     if (event.matches) {
-      loopPaused = true;
+      if (pauseReason === 'none') {
+        pauseReason = 'reduced-motion';
+      }
       stopLoop();
       if (activeMode === 'ride' && SCENARIOS.ride.frames) {
         rideFrameIndex = 2;
       }
       render(false);
-    } else if (SCENARIOS[activeMode].frames && !loopPaused) {
-      startLoop();
+    } else if (pauseReason === 'reduced-motion') {
+      pauseReason = 'none';
+      syncPauseUI();
+      if (SCENARIOS[activeMode].frames) {
+        startLoop();
+      }
     }
   }
 
