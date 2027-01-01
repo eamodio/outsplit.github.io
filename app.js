@@ -778,20 +778,54 @@
     savage: { label: 'Savage', rate: 1.14, pitch: 0.96 }
   };
 
+  const URGENCY_DELTAS = {
+    calm: { rate: -0.14, pitch: -0.09 },
+    neutral: { rate: 0, pitch: 0 },
+    push: { rate: 0.09, pitch: 0.06 },
+    urgent: { rate: 0.16, pitch: 0.1 }
+  };
+
+  function resolveSpeechProsody(personaKey, urgency) {
+    const base = PERSONAS[personaKey] || PERSONAS.direct;
+    const delta = URGENCY_DELTAS[urgency] || URGENCY_DELTAS.neutral;
+    const rate = Math.max(0.78, Math.min(1.45, Math.round((base.rate + delta.rate) * 100) / 100));
+    const pitch = Math.max(0.8, Math.min(1.25, Math.round((base.pitch + delta.pitch) * 100) / 100));
+    return { rate, pitch };
+  }
+
+  function scoreVoice(voice) {
+    const lang = (voice.lang || '').toLowerCase();
+    if (!lang.startsWith('en')) return -1;
+    const id = (voice.voiceURI || '').toLowerCase();
+    const name = (voice.name || '').toLowerCase();
+    let score = 0;
+    if (lang === 'en-us' || lang === 'en_us') score += 10;
+    if (/en-us-x-(tpf|sfg|iob|iom|tpc|tpd|iol)-local/i.test(id)) score += 35;
+    if (/natural|neural|enhanced|premium/.test(id) || /natural|neural|enhanced|premium/.test(name)) {
+      score += 30;
+    }
+    if (voice.localService || id.includes('local')) score += 8;
+    if (id.includes('network') || name.includes('network')) score -= 12;
+    if (id.includes('compact') || name.includes('compact')) score -= 20;
+    return score;
+  }
+
   const MOMENTS = {
     overtaken: {
       meta: 'Overtaken · 4s back',
       tone: 'behind',
+      urgency: 'push',
       lines: {
-        supportive: 'You’re just 4 seconds back — breathe, stay smooth, you’ve got this.',
-        direct: 'Passed. Lift pace. Ghost is 4 seconds ahead.',
-        intense: 'Gap gone! Refuse to fold — hunt them down! 4 seconds back!',
-        savage: 'Smoked by your shadow! Call an Uber! 4 seconds back!'
+        supportive: 'You’re just 4\u00A0seconds back — breathe, stay smooth, you’ve got this.',
+        direct: 'Passed. Lift pace. Ghost is 4\u00A0seconds ahead.',
+        intense: 'Gap gone! Refuse to fold — hunt them down! 4\u00A0seconds back!',
+        savage: 'Smoked by your shadow! Call an Uber! 4\u00A0seconds back!'
       }
     },
     redline: {
       meta: 'Heart rate redline · 184 bpm',
       tone: 'amber',
+      urgency: 'urgent',
       lines: {
         supportive: 'Easy now — heart rate is high. Deep breath, protect your legs.',
         direct: 'Heart rate at limit. Ease back five percent.',
@@ -802,6 +836,7 @@
     final: {
       meta: 'Final kick · 0.2 mi to go',
       tone: 'ahead',
+      urgency: 'push',
       lines: {
         supportive: 'Almost home! You’ve done the hard part — bring it in strong!',
         direct: 'Final stretch. Hold full effort to the line.',
@@ -823,6 +858,62 @@
   const personaSpeakBtn = document.getElementById('btn-persona-speak');
   const personaSpeakLabelEl = personaSpeakBtn ? personaSpeakBtn.querySelector('span') : null;
   const hasSpeech = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  let cachedPreferredVoice;
+
+  function pickPreferredVoiceFromList(voices) {
+    let best = null;
+    let bestScore = Number.NEGATIVE_INFINITY;
+    for (const voice of voices) {
+      if (!(voice.lang || '').toLowerCase().startsWith('en')) continue;
+      const score = scoreVoice(voice);
+      if (score > bestScore) {
+        bestScore = score;
+        best = voice;
+      }
+    }
+    return best;
+  }
+
+  function getCachedPreferredVoice() {
+    if (!hasSpeech) return null;
+    if (cachedPreferredVoice !== undefined) return cachedPreferredVoice;
+    let voices = [];
+    try {
+      voices = window.speechSynthesis.getVoices() || [];
+    } catch {
+      return null;
+    }
+    if (voices.length === 0) return undefined;
+    cachedPreferredVoice = pickPreferredVoiceFromList(voices);
+    return cachedPreferredVoice;
+  }
+
+  function waitForVoices(timeoutMs = 400) {
+    const synth = window.speechSynthesis;
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        synth.removeEventListener?.('voiceschanged', done);
+        cachedPreferredVoice = undefined;
+        resolve(getCachedPreferredVoice() || null);
+      };
+      const timer = setTimeout(done, timeoutMs);
+      synth.addEventListener?.('voiceschanged', done);
+    });
+  }
+
+  if (hasSpeech) {
+    try {
+      window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+        cachedPreferredVoice = undefined;
+        getCachedPreferredVoice();
+      });
+    } catch {
+    }
+  }
 
   if (personaSpeakBtn && !hasSpeech) {
     personaSpeakBtn.hidden = true;
@@ -886,33 +977,63 @@
     const p = PERSONAS[activePersona];
     const m = MOMENTS[activeMoment];
     if (!p || !m) return;
+    const synth = window.speechSynthesis;
+    const needsCancelDelay = Boolean(synth.speaking || synth.pending);
     stopSpeaking();
     const token = ++speakToken;
     track('voice_cue_play', { persona: activePersona, moment: activeMoment });
-    const spokenText = m.lines[activePersona].replace(/\s*—\s*/g, ', ');
-    const utterance = new SpeechSynthesisUtterance(spokenText);
-    utterance.rate = p.rate;
-    utterance.pitch = p.pitch;
-    utterance.onstart = () => {
+    const prosody = resolveSpeechProsody(activePersona, m.urgency);
+    const spokenText = m.lines[activePersona]
+      .replace(/\u00A0/g, ' ')
+      .replace(/\s*—\s*/g, ', ');
+
+    const runSpeak = (voice) => {
       if (token !== speakToken) return;
-      syncSpeakButton(true);
-    };
-    utterance.onend = () => {
-      if (token !== speakToken) return;
-      syncSpeakButton(false);
-    };
-    utterance.onerror = () => {
-      if (token !== speakToken) return;
-      syncSpeakButton(false);
-    };
-    syncSpeakButton(true);
-    try {
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      if (token === speakToken) {
-        syncSpeakButton(false);
+      const utterance = new SpeechSynthesisUtterance(spokenText);
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang || 'en-US';
+      } else {
+        utterance.lang = 'en-US';
       }
+      utterance.rate = prosody.rate;
+      utterance.pitch = prosody.pitch;
+      utterance.onstart = () => {
+        if (token !== speakToken) return;
+        syncSpeakButton(true);
+      };
+      utterance.onend = () => {
+        if (token !== speakToken) return;
+        syncSpeakButton(false);
+      };
+      utterance.onerror = () => {
+        if (token !== speakToken) return;
+        syncSpeakButton(false);
+      };
+      syncSpeakButton(true);
+      try {
+        synth.speak(utterance);
+      } catch {
+        if (token === speakToken) {
+          syncSpeakButton(false);
+        }
+      }
+    };
+
+    const syncVoice = getCachedPreferredVoice();
+    syncSpeakButton(true);
+    if (!needsCancelDelay && syncVoice !== undefined) {
+      runSpeak(syncVoice);
+      return;
     }
+    const delayPromise = needsCancelDelay
+      ? new Promise((resolve) => setTimeout(resolve, 40))
+      : Promise.resolve();
+    const voicePromise =
+      syncVoice !== undefined ? Promise.resolve(syncVoice) : waitForVoices(400);
+    Promise.all([delayPromise, voicePromise]).then(([, voice]) => {
+      runSpeak(voice);
+    });
   }
 
   for (const btn of personaBtns) {

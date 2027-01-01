@@ -1,3 +1,27 @@
+@font-face {
+  font-family: "OutsplitDigits";
+  src: url("./assets/fonts/OutsplitDigits-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OutsplitDigits";
+  src: url("./assets/fonts/OutsplitDigits-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OutsplitDigits";
+  src: url("./assets/fonts/OutsplitDigits-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #080A0D;
@@ -21,7 +45,7 @@
   --cockpit-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 28%);
   --cockpit-shadow: 0 28px 64px -28px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   --font-sans: "Exo 2", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Orbitron", "Exo 2", system-ui, sans-serif;
+  --font-display: "OutsplitDigits", "Orbitron", "Exo 2", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --container: 1180px;
   --radius-sm: 6px;
@@ -1942,7 +1966,7 @@ button {
   line-height: 1.22;
   letter-spacing: -0.024em;
   color: var(--text);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .voice-stage__foot {
