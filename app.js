@@ -772,9 +772,9 @@
   }
 
   const PERSONAS = {
-    supportive: { label: 'Supportive', rate: 1.0, pitch: 1.0 },
-    direct: { label: 'Direct', rate: 1.04, pitch: 1.0 },
-    intense: { label: 'Intense', rate: 1.08, pitch: 1.0 },
+    supportive: { label: 'Supportive', rate: 1.0, pitch: 1.05 },
+    direct: { label: 'Direct', rate: 1.05, pitch: 1.0 },
+    intense: { label: 'Intense', rate: 1.12, pitch: 1.04 },
     savage: { label: 'Savage', rate: 1.14, pitch: 0.96 }
   };
 
@@ -783,30 +783,30 @@
       meta: 'Overtaken · 4s back',
       tone: 'behind',
       lines: {
-        supportive: 'Overtaken, stay smooth, 4 seconds back.',
-        direct: 'Overtaken, push, ghost is 4 seconds ahead.',
-        intense: 'Overtaken! Answer now! 4 seconds down!',
-        savage: 'Overtaken! Cooked by your own shadow! 4 seconds back!'
+        supportive: 'You’re just 4 seconds back — breathe, stay smooth, you’ve got this.',
+        direct: 'Passed. Lift pace. Ghost is 4 seconds ahead.',
+        intense: 'Gap gone! Refuse to fold — hunt them down! 4 seconds back!',
+        savage: 'Smoked by your shadow! Call an Uber! 4 seconds back!'
       }
     },
     redline: {
       meta: 'Heart rate redline · 184 bpm',
       tone: 'amber',
       lines: {
-        supportive: 'Heart rate high, hold steady and breathe.',
-        direct: 'Heart rate redlined, ease slightly.',
-        intense: 'Max HR! Manage the redline!',
-        savage: "Max HR! Ego wrote checks your lungs can't cash!"
+        supportive: 'Easy now — heart rate is high. Deep breath, protect your legs.',
+        direct: 'Heart rate at limit. Ease back five percent.',
+        intense: 'Redline! Discipline now! Ease off — do not blow up!',
+        savage: 'Ego wrote checks your lungs can’t cash! Ease off!'
       }
     },
     final: {
       meta: 'Final kick · 0.2 mi to go',
       tone: 'ahead',
       lines: {
-        supportive: 'Final stretch, almost home, finish strong!',
-        direct: 'Final stretch, push to the line.',
-        intense: 'Final kick! Empty the tank!',
-        savage: 'Final kick! Your old self is already cooling down!'
+        supportive: 'Almost home! You’ve done the hard part — bring it in strong!',
+        direct: 'Final stretch. Hold full effort to the line.',
+        intense: 'Empty the tank! All out to the line — go, go, go!',
+        savage: 'Your past self already showered! Show some spine and sprint!'
       }
     }
   };
@@ -889,7 +889,8 @@
     stopSpeaking();
     const token = ++speakToken;
     track('voice_cue_play', { persona: activePersona, moment: activeMoment });
-    const utterance = new SpeechSynthesisUtterance(m.lines[activePersona]);
+    const spokenText = m.lines[activePersona].replace(/\s*—\s*/g, ', ');
+    const utterance = new SpeechSynthesisUtterance(spokenText);
     utterance.rate = p.rate;
     utterance.pitch = p.pitch;
     utterance.onstart = () => {
