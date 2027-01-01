@@ -804,7 +804,10 @@
     if (/natural|neural|enhanced|premium/.test(id) || /natural|neural|enhanced|premium/.test(name)) {
       score += 30;
     }
-    if (voice.localService || id.includes('local')) score += 8;
+    if (name.includes('multilingual') || id.includes('multilingual')) score -= 6;
+    if (/^microsoft\s+eric\b/.test(name)) score += 4;
+    if (/^google\s+u[sk]\s+english/.test(name)) score += 15;
+    if (id.includes('local')) score += 8;
     if (id.includes('network') || name.includes('network')) score -= 12;
     if (id.includes('compact') || name.includes('compact')) score -= 20;
     return score;
@@ -817,7 +820,7 @@
       urgency: 'push',
       lines: {
         supportive: 'You’re just 4\u00A0seconds back — breathe, stay smooth, you’ve got this.',
-        direct: 'Passed. Lift pace. Ghost is 4\u00A0seconds ahead.',
+        direct: 'Overtaken. Push harder. Ghost is 4\u00A0seconds ahead.',
         intense: 'Gap gone! Refuse to fold — hunt them down! 4\u00A0seconds back!',
         savage: 'Smoked by your shadow! Call an Uber! 4\u00A0seconds back!'
       }
@@ -985,7 +988,8 @@
     const prosody = resolveSpeechProsody(activePersona, m.urgency);
     const spokenText = m.lines[activePersona]
       .replace(/\u00A0/g, ' ')
-      .replace(/\s*—\s*/g, ', ');
+      .replace(/\s*—\s*/g, ', ')
+      .replace(/\b4\s+seconds\b/gi, 'four seconds');
 
     const runSpeak = (voice) => {
       if (token !== speakToken) return;
